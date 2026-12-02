@@ -1,0 +1,17 @@
+# Keep the image build context lean and reproducible. The frontend source is
+# part of the context (the root Dockerfile builds it), but its installed
+# dependencies and build outputs are not: the image runs `npm ci` and
+# `npm run build` itself.
+.git
+.kiro
+migrations/*.swp
+**/node_modules
+**/dist
+**/dist-tsconfig-node
+**/coverage
+**/*.tsbuildinfo
+**/.vite
+**/*.local
+bin
+*.log
+.DS_Store

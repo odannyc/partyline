@@ -1,0 +1,109 @@
+# Party Line local/dev stack: the single app image (Go backend serving the
+# built React frontend, the same image that runs in production), Postgres, and
+# a LiveKit server. `docker compose up` brings the whole system up together.
+#
+# The LiveKit service runs the real server in dev mode and the backend's LiveKit
+# adapter (step 5) talks to it over the RoomService API using the dev
+# key/secret below: it creates/closes one room per home line and mints scoped
+# per-participant access tokens for pickups.
+
+name: party-line
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: partyline
+      POSTGRES_PASSWORD: partyline
+      POSTGRES_DB: partyline
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U partyline -d partyline"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Local LiveKit server in dev mode with the local-only dev key/secret, which
+  # the backend service below is configured with.
+  #
+  # --node-ip is the address LiveKit advertises to browsers as its ICE
+  # candidate. Without it LiveKit advertises the container's Docker bridge IP
+  # (e.g. 172.19.0.2), which no browser can reach, so no media flows. The
+  # default 127.0.0.1 works for a single machine; for calls between computers
+  # set PARTYLINE_LAN_IP to the host's LAN IP (see README).
+  livekit:
+    image: livekit/livekit-server:v1.13
+    command: --dev --bind 0.0.0.0 --node-ip ${PARTYLINE_LAN_IP:-127.0.0.1}
+    environment:
+      LIVEKIT_KEYS: "devkey: devsecret"
+    ports:
+      - "7880:7880"   # WebSocket / signaling
+      - "7881:7881"   # RTC TCP
+      - "7882:7882/udp" # RTC UDP
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+      livekit:
+        condition: service_started
+    # Every local value is set here explicitly: the backend has no
+    # environment-specific defaults in code (12-factor), and it exits at startup
+    # naming any required variable that is missing.
+    environment:
+      PARTYLINE_HTTP_ADDR: ":8080"
+      PARTYLINE_STORE_DRIVER: "postgres"
+      PARTYLINE_DATABASE_URL: "postgres://partyline:partyline@postgres:5432/partyline?sslmode=disable"
+      # Server-to-server LiveKit URL (the compose service name).
+      PARTYLINE_LIVEKIT_URL: "ws://livekit:7880"
+      # Browser-facing LiveKit URL. scripts/dev-up.sh exports the LAN form
+      # (ws://<host LAN IP>:7880) for two-computer testing.
+      PARTYLINE_LIVEKIT_PUBLIC_URL: "${PARTYLINE_LIVEKIT_PUBLIC_URL:-ws://localhost:7880}"
+      # Local-only LiveKit dev credentials (match LIVEKIT_KEYS above).
+      PARTYLINE_LIVEKIT_API_KEY: "devkey"
+      PARTYLINE_LIVEKIT_API_SECRET: "devsecret"
+      PARTYLINE_STORAGE_DIR: "/data/partyline"
+      # Seed the demo homes (their house keys are in the README). Off by
+      # default in code; production never turns it on.
+      PARTYLINE_SEED_DEMO: "true"
+      # Plain HTTP locally, so the session cookie must not be Secure.
+      PARTYLINE_COOKIE_SECURE: "false"
+      # Forward an optional ring timeout from the host so the docker-tagged
+      # integration suite can shorten it for a snappy run
+      # (PARTYLINE_RING_TIMEOUT=3s docker compose up --build -d). When unset,
+      # the backend falls back to its own built-in default (empty value is
+      # treated as unset by the config loader).
+      PARTYLINE_RING_TIMEOUT: "${PARTYLINE_RING_TIMEOUT:-}"
+      # WebSocket origin gate (CSRF protection on the upgrade). The code has no
+      # default allowlist, so the local browser origins are listed here
+      # (comma-separated host[:port]). PARTYLINE_WS_ALLOW_PRIVATE_LAN also
+      # allows any loopback or RFC1918 address (10.x, 172.16-31.x, 192.168.x)
+      # on any port, so another computer on the same network (e.g.
+      # http://192.168.1.55:5173) works without listing LAN IPs. Production
+      # leaves the LAN flag off and allows its own public URL host instead.
+      PARTYLINE_ALLOWED_WS_ORIGINS: "localhost:5173,127.0.0.1:5173,localhost:8080,127.0.0.1:8080"
+      PARTYLINE_WS_ALLOW_PRIVATE_LAN: "true"
+    # The app serves the SPA, /api, /ws, and /healthz on one port. It is
+    # published on 5173 (the local app URL, http://localhost:5173) and on 8080
+    # (the backend URL the integration suite and `make run` users know). The
+    # image sets PARTYLINE_WEB_DIR to its own built frontend.
+    ports:
+      - "5173:8080"
+      - "8080:8080"
+    volumes:
+      - storage:/data/partyline
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/healthz || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
+  storage:

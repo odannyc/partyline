@@ -1,0 +1,23 @@
+# Local junk only. The /.kiro spec directory is committed on purpose; don't ignore it.
+# Frontend build outputs and node_modules are covered by frontend/.gitignore.
+
+# OS
+.DS_Store
+
+# Local environment files (an .env.example would still be committed)
+.env
+.env.*
+!.env.example
+
+# Build and test output
+/bin/
+coverage/
+*.out
+coverage.txt
+*.log
+tmp/
+
+# Editors
+.idea/
+.vscode/
+*.swp

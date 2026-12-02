@@ -1,0 +1,1361 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Scaffold the monorepo, Docker Compose, and tooling": [
+      {
+        "executionId": "c6e133f7-019a-41c8-9094-fa5fe7097b1f",
+        "chatSessionId": "sess_556d2c38-1367-4aee-a1a8-1f3bac8f45f9",
+        "timestamp": 1793909208982
+      },
+      {
+        "executionId": "33bd5212-82de-4d45-99fd-e0bb7f95efec",
+        "chatSessionId": "sess_556d2c38-1367-4aee-a1a8-1f3bac8f45f9",
+        "timestamp": 1793923885014
+      }
+    ],
+    "2.1 Implement house key generation, hashing, and storage": [
+      {
+        "executionId": "baa31511-aa63-4278-a155-12d8b17e9a45",
+        "chatSessionId": "sess_1a1e2e90-a4a6-4b9f-9c2b-d438be8d1814",
+        "timestamp": 1793969802420
+      },
+      {
+        "executionId": "baa31511-aa63-4278-a155-12d8b17e9a45",
+        "chatSessionId": "sess_1a1e2e90-a4a6-4b9f-9c2b-d438be8d1814",
+        "timestamp": 1793970109557
+      }
+    ],
+    "2.2 Implement login with per-home rate limiting": [
+      {
+        "executionId": "baa31511-aa63-4278-a155-12d8b17e9a45",
+        "chatSessionId": "sess_1a1e2e90-a4a6-4b9f-9c2b-d438be8d1814",
+        "timestamp": 1793970112279
+      }
+    ],
+    "3.1 Implement member identity": [
+      {
+        "executionId": "00151dfa-5b8c-451d-9318-c417c37a0572",
+        "chatSessionId": "sess_370fc5a1-2bd0-46d0-850e-ad4459969d2f",
+        "timestamp": 1793973507556
+      },
+      {
+        "executionId": "a6f31fb8-06c4-4ec2-9fac-5621228ba88f",
+        "chatSessionId": "sess_aabd3f6b-c27c-4ae6-b97c-c42dd5510ef9",
+        "timestamp": 1793973549451
+      },
+      {
+        "executionId": "a6f31fb8-06c4-4ec2-9fac-5621228ba88f",
+        "chatSessionId": "sess_aabd3f6b-c27c-4ae6-b97c-c42dd5510ef9",
+        "timestamp": 1793974041985
+      }
+    ],
+    "3.2 Implement the WebSocket hub and presence lifecycle": [
+      {
+        "executionId": "a6f31fb8-06c4-4ec2-9fac-5621228ba88f",
+        "chatSessionId": "sess_aabd3f6b-c27c-4ae6-b97c-c42dd5510ef9",
+        "timestamp": 1793974045593
+      },
+      {
+        "executionId": "a6f31fb8-06c4-4ec2-9fac-5621228ba88f",
+        "chatSessionId": "sess_aabd3f6b-c27c-4ae6-b97c-c42dd5510ef9",
+        "timestamp": 1793975328176
+      },
+      {
+        "executionId": "b2ec62c3-38b5-4c80-94e3-d3edf7dda350",
+        "chatSessionId": "sess_a08f35a5-14ed-423d-8558-ea62efc767d8",
+        "timestamp": 1794011577229
+      },
+      {
+        "executionId": "b2ec62c3-38b5-4c80-94e3-d3edf7dda350",
+        "chatSessionId": "sess_a08f35a5-14ed-423d-8558-ea62efc767d8",
+        "timestamp": 1794011900495
+      }
+    ],
+    "3.3 Write unit tests for the reaper and per-home scoping": [
+      {
+        "executionId": "a6f31fb8-06c4-4ec2-9fac-5621228ba88f",
+        "chatSessionId": "sess_aabd3f6b-c27c-4ae6-b97c-c42dd5510ef9",
+        "timestamp": 1793975332309
+      },
+      {
+        "executionId": "a6f31fb8-06c4-4ec2-9fac-5621228ba88f",
+        "chatSessionId": "sess_aabd3f6b-c27c-4ae6-b97c-c42dd5510ef9",
+        "timestamp": 1793975467269
+      }
+    ],
+    "3. Member identity and automatic presence over WebSocket": [
+      {
+        "executionId": "a6f31fb8-06c4-4ec2-9fac-5621228ba88f",
+        "chatSessionId": "sess_aabd3f6b-c27c-4ae6-b97c-c42dd5510ef9",
+        "timestamp": 1793975467316
+      }
+    ],
+    "4.1 Build the skeuomorphic retro handset UI": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975892546
+      },
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975898458
+      },
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793976442926
+      }
+    ],
+    "4.2 Implement the per-home phonebook": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975892627
+      },
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975899170
+      },
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793976443792
+      }
+    ],
+    "4.3 Implement ring signaling against a stubbed Active state": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975892676
+      },
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793976447141
+      },
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793976924127
+      }
+    ],
+    "4.4 Write unit tests for phonebook validation, ring signaling, and the frontend call-state reducer": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975892713
+      },
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793976927611
+      },
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793977294764
+      }
+    ],
+    "5.1 Implement the LiveKitService adapter and room lifecycle": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975892744
+      },
+      {
+        "executionId": "9de487a3-6bf3-4814-9699-c5950b96f68b",
+        "chatSessionId": "sess_a08f35a5-14ed-423d-8558-ea62efc767d8",
+        "timestamp": 1793978404438
+      },
+      {
+        "executionId": "9de487a3-6bf3-4814-9699-c5950b96f68b",
+        "chatSessionId": "sess_a08f35a5-14ed-423d-8558-ea62efc767d8",
+        "timestamp": 1793979441709
+      }
+    ],
+    "5.2 Wire the frontend LiveKit client and transition sounds": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975892774
+      },
+      {
+        "executionId": "9de487a3-6bf3-4814-9699-c5950b96f68b",
+        "chatSessionId": "sess_a08f35a5-14ed-423d-8558-ea62efc767d8",
+        "timestamp": 1793979444491
+      },
+      {
+        "executionId": "9de487a3-6bf3-4814-9699-c5950b96f68b",
+        "chatSessionId": "sess_a08f35a5-14ed-423d-8558-ea62efc767d8",
+        "timestamp": 1793983933376
+      }
+    ],
+    "5.3 Write unit/integration tests for room join and teardown": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975892807
+      },
+      {
+        "executionId": "9de487a3-6bf3-4814-9699-c5950b96f68b",
+        "chatSessionId": "sess_a08f35a5-14ed-423d-8558-ea62efc767d8",
+        "timestamp": 1793983936934
+      },
+      {
+        "executionId": "9de487a3-6bf3-4814-9699-c5950b96f68b",
+        "chatSessionId": "sess_a08f35a5-14ed-423d-8558-ea62efc767d8",
+        "timestamp": 1793984765417
+      }
+    ],
+    "6.1 Implement party-line join and drop in the call-state machine": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975892837
+      },
+      {
+        "executionId": "8a6b87bd-6e26-4a54-a7d9-ca06d062b699",
+        "chatSessionId": "sess_eebf44dd-5a8d-4312-9c29-256390a8f292",
+        "timestamp": 1794018081593
+      },
+      {
+        "executionId": "8a6b87bd-6e26-4a54-a7d9-ca06d062b699",
+        "chatSessionId": "sess_eebf44dd-5a8d-4312-9c29-256390a8f292",
+        "timestamp": 1794020353327
+      }
+    ],
+    "6.2 Render the live Who's_On_The_Line panel": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975892863
+      },
+      {
+        "executionId": "8a6b87bd-6e26-4a54-a7d9-ca06d062b699",
+        "chatSessionId": "sess_eebf44dd-5a8d-4312-9c29-256390a8f292",
+        "timestamp": 1794020357656
+      },
+      {
+        "executionId": "8a6b87bd-6e26-4a54-a7d9-ca06d062b699",
+        "chatSessionId": "sess_eebf44dd-5a8d-4312-9c29-256390a8f292",
+        "timestamp": 1794020557323
+      }
+    ],
+    "6.3 Write unit tests for party-line join and room teardown": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975892889
+      },
+      {
+        "executionId": "8a6b87bd-6e26-4a54-a7d9-ca06d062b699",
+        "chatSessionId": "sess_eebf44dd-5a8d-4312-9c29-256390a8f292",
+        "timestamp": 1794020358243
+      },
+      {
+        "executionId": "8a6b87bd-6e26-4a54-a7d9-ca06d062b699",
+        "chatSessionId": "sess_eebf44dd-5a8d-4312-9c29-256390a8f292",
+        "timestamp": 1794020557930
+      }
+    ],
+    "7.1 Enforce the single-line rule and busy classification": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975892917
+      },
+      {
+        "executionId": "a44095a9-07bc-4b82-849e-e0f022b8ee0c",
+        "chatSessionId": "sess_f6bb216b-87f8-4ba6-813b-7b477eb970f5",
+        "timestamp": 1794021655781
+      },
+      {
+        "executionId": "a44095a9-07bc-4b82-849e-e0f022b8ee0c",
+        "chatSessionId": "sess_f6bb216b-87f8-4ba6-813b-7b477eb970f5",
+        "timestamp": 1794021978292
+      }
+    ],
+    "7.2 Handle dial edge cases": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975892949
+      },
+      {
+        "executionId": "a2e0baf1-4f20-4db0-8334-4e39a64edb0c",
+        "chatSessionId": "sess_a08f35a5-14ed-423d-8558-ea62efc767d8",
+        "timestamp": 1794012898606
+      },
+      {
+        "executionId": "a2e0baf1-4f20-4db0-8334-4e39a64edb0c",
+        "chatSessionId": "sess_a08f35a5-14ed-423d-8558-ea62efc767d8",
+        "timestamp": 1794013524750
+      }
+    ],
+    "7.4 Write unit tests for the single-line rule and edge cases": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975892983
+      },
+      {
+        "executionId": "a44095a9-07bc-4b82-849e-e0f022b8ee0c",
+        "chatSessionId": "sess_f6bb216b-87f8-4ba6-813b-7b477eb970f5",
+        "timestamp": 1794021981420
+      },
+      {
+        "executionId": "a44095a9-07bc-4b82-849e-e0f022b8ee0c",
+        "chatSessionId": "sess_f6bb216b-87f8-4ba6-813b-7b477eb970f5",
+        "timestamp": 1794022168198
+      }
+    ],
+    "8.1 Implement greeting record, preview, and replace": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975893023
+      },
+      {
+        "executionId": "ca32e336-2b57-4554-b550-925887fee7f3",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794022579437
+      },
+      {
+        "executionId": "ca32e336-2b57-4554-b550-925887fee7f3",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794027912930
+      }
+    ],
+    "8.2 Implement ring-out routing and egress message capture": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975893050
+      },
+      {
+        "executionId": "ca32e336-2b57-4554-b550-925887fee7f3",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794027916190
+      },
+      {
+        "executionId": "ca32e336-2b57-4554-b550-925887fee7f3",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794056358743
+      }
+    ],
+    "8.3 Implement the inbox (list/play/delete) and message-waiting indicator": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975893079
+      },
+      {
+        "executionId": "ca32e336-2b57-4554-b550-925887fee7f3",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794056361710
+      },
+      {
+        "executionId": "ca32e336-2b57-4554-b550-925887fee7f3",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794056829787
+      }
+    ],
+    "8.4 Write unit tests for greeting validation, egress capture, and busy-line protection": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975893106
+      },
+      {
+        "executionId": "ca32e336-2b57-4554-b550-925887fee7f3",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794056832769
+      },
+      {
+        "executionId": "ca32e336-2b57-4554-b550-925887fee7f3",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794057014827
+      }
+    ],
+    "9. Checkpoint — ensure all tests pass": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975893133
+      }
+    ],
+    "10.1 Apply retro + light-spooky presentation and full sound design": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975893161
+      }
+    ],
+    "10.2 Accessibility pass": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975893190
+      }
+    ],
+    "10.3 Write smoke and accessibility tests": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975893216
+      }
+    ],
+    "11.1 Wire fresh-checkout boot and demo seeding": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975893246
+      }
+    ],
+    "11.2 Add submission artifacts": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975893274
+      }
+    ],
+    "11.3 Build the high-level public-API integration suite in `integrationtests/`": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975893303
+      }
+    ],
+    "12. Final checkpoint — ensure all tests pass": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793975893328
+      }
+    ],
+    "4. Retro phone UI, phonebook, and ring signaling (no real audio yet)": [
+      {
+        "executionId": "260c4141-e6e5-459a-bb3b-86fcd308a499",
+        "chatSessionId": "sess_6169a838-ee62-4eb1-98d4-45a3ffe825f1",
+        "timestamp": 1793977294806
+      }
+    ],
+    "5. Real audio via LiveKit with pickup/hangup sounds": [
+      {
+        "executionId": "9de487a3-6bf3-4814-9699-c5950b96f68b",
+        "chatSessionId": "sess_a08f35a5-14ed-423d-8558-ea62efc767d8",
+        "timestamp": 1793984765470
+      }
+    ],
+    "6. Party line — whole house on one call": [
+      {
+        "executionId": "8a6b87bd-6e26-4a54-a7d9-ca06d062b699",
+        "chatSessionId": "sess_eebf44dd-5a8d-4312-9c29-256390a8f292",
+        "timestamp": 1794020557969
+      }
+    ],
+    "7. One line per house, busy signal, and edge cases": [
+      {
+        "executionId": "a44095a9-07bc-4b82-849e-e0f022b8ee0c",
+        "chatSessionId": "sess_f6bb216b-87f8-4ba6-813b-7b477eb970f5",
+        "timestamp": 1794022168249
+      }
+    ],
+    "8. Household answering machine": [
+      {
+        "executionId": "ca32e336-2b57-4554-b550-925887fee7f3",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794057014890
+      }
+    ],
+    "9.1 Implement the AuthService and session store": [
+      {
+        "executionId": "c85cacd3-132f-4867-84c5-fa03e3e06635",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794057800117
+      },
+      {
+        "executionId": "c85cacd3-132f-4867-84c5-fa03e3e06635",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794058197581
+      }
+    ],
+    "9.2 Issue the session cookie on login and add auth middleware (HTTP + WebSocket)": [
+      {
+        "executionId": "c85cacd3-132f-4867-84c5-fa03e3e06635",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794058200845
+      },
+      {
+        "executionId": "c85cacd3-132f-4867-84c5-fa03e3e06635",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794058588871
+      }
+    ],
+    "9.3 Add Leave Home (logout) and frontend session restore": [
+      {
+        "executionId": "c85cacd3-132f-4867-84c5-fa03e3e06635",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794058592109
+      },
+      {
+        "executionId": "c85cacd3-132f-4867-84c5-fa03e3e06635",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794058936969
+      }
+    ],
+    "9.4 Write unit tests for session issue/resolve/revoke and auth gating": [
+      {
+        "executionId": "c85cacd3-132f-4867-84c5-fa03e3e06635",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794058940602
+      },
+      {
+        "executionId": "c85cacd3-132f-4867-84c5-fa03e3e06635",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794059194513
+      }
+    ],
+    "9. Session persistence and Leave Home (logout)": [
+      {
+        "executionId": "c85cacd3-132f-4867-84c5-fa03e3e06635",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794059194551
+      }
+    ],
+    "10. Checkpoint — ensure all tests pass": [
+      {
+        "executionId": "300448d6-82cf-4118-b24c-9f6aaff4bb96",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794059700477
+      },
+      {
+        "executionId": "300448d6-82cf-4118-b24c-9f6aaff4bb96",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794059713029
+      }
+    ],
+    "11.1 Apply retro + light-spooky presentation and full sound design": [
+      {
+        "executionId": "d8066803-d428-48a8-a255-2ab81c113a11",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794059841152
+      },
+      {
+        "executionId": "d8066803-d428-48a8-a255-2ab81c113a11",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794060496729
+      }
+    ],
+    "11.2 Accessibility pass": [
+      {
+        "executionId": "d8066803-d428-48a8-a255-2ab81c113a11",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794060501467
+      },
+      {
+        "executionId": "d8066803-d428-48a8-a255-2ab81c113a11",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794060885213
+      }
+    ],
+    "11.3 Write smoke and accessibility tests": [
+      {
+        "executionId": "d8066803-d428-48a8-a255-2ab81c113a11",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794060888246
+      },
+      {
+        "executionId": "d8066803-d428-48a8-a255-2ab81c113a11",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794061070601
+      }
+    ],
+    "11. Light-spooky polish, hero aesthetic, and accessibility": [
+      {
+        "executionId": "d8066803-d428-48a8-a255-2ab81c113a11",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794061070651
+      }
+    ],
+    "12.1 Wire fresh-checkout boot and demo seeding": [
+      {
+        "executionId": "148efed3-e67b-47bb-a0d5-00e5a20fedfe",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794061673829
+      },
+      {
+        "executionId": "f3c34546-333e-440a-8b24-48f31792f71f",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794064518485
+      }
+    ],
+    "12.2 Add submission artifacts": [
+      {
+        "executionId": "f3c34546-333e-440a-8b24-48f31792f71f",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794064522555
+      },
+      {
+        "executionId": "f3c34546-333e-440a-8b24-48f31792f71f",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794064672960
+      }
+    ],
+    "12.3 Build the high-level public-API integration suite in `integrationtests/`": [
+      {
+        "executionId": "f3c34546-333e-440a-8b24-48f31792f71f",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794064677105
+      },
+      {
+        "executionId": "f3c34546-333e-440a-8b24-48f31792f71f",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794065754254
+      }
+    ],
+    "12. Verify full flow under Docker Compose and submission hygiene": [
+      {
+        "executionId": "f3c34546-333e-440a-8b24-48f31792f71f",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794065754294
+      }
+    ],
+    "13. Final checkpoint — ensure all tests pass": [
+      {
+        "executionId": "ce113e92-8f09-4538-bc47-304994339712",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794065787887
+      },
+      {
+        "executionId": "ce113e92-8f09-4538-bc47-304994339712",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794065807648
+      }
+    ],
+    "15.1 Random, non-guessable Home Numbers (PR-2 / D-PR-2)": [
+      {
+        "executionId": "ee8b0335-4f6c-4ff5-8774-d33f007e70ac",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794076369599
+      },
+      {
+        "executionId": "ee8b0335-4f6c-4ff5-8774-d33f007e70ac",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794082348356
+      }
+    ],
+    "15.2 Alphanumeric House Key (PR-3 / D-PR-3)": [
+      {
+        "executionId": "ee8b0335-4f6c-4ff5-8774-d33f007e70ac",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794082351735
+      },
+      {
+        "executionId": "ee8b0335-4f6c-4ff5-8774-d33f007e70ac",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794082814460
+      }
+    ],
+    "15.3 Create-home auto-login + key shown inside the home (PR-1 / D-PR-1)": [
+      {
+        "executionId": "ee8b0335-4f6c-4ff5-8774-d33f007e70ac",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794082817781
+      },
+      {
+        "executionId": "ee8b0335-4f6c-4ff5-8774-d33f007e70ac",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794083113150
+      }
+    ],
+    "15.4 Login hardening: no home-existence leak + per-IP rate limiting (PR-4, PR-5 / D-PR-4, D-PR-5)": [
+      {
+        "executionId": "ee8b0335-4f6c-4ff5-8774-d33f007e70ac",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794083116741
+      },
+      {
+        "executionId": "ee8b0335-4f6c-4ff5-8774-d33f007e70ac",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794087829678
+      }
+    ],
+    "15.5 Name: validation (1..100) + remembered across logout (PR-6, PR-7 / D-PR-6, D-PR-7)": [
+      {
+        "executionId": "ee8b0335-4f6c-4ff5-8774-d33f007e70ac",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794087833283
+      },
+      {
+        "executionId": "ee8b0335-4f6c-4ff5-8774-d33f007e70ac",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794088107411
+      }
+    ],
+    "15.6 Update tests and docs end to end": [
+      {
+        "executionId": "ee8b0335-4f6c-4ff5-8774-d33f007e70ac",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794088110808
+      },
+      {
+        "executionId": "ee8b0335-4f6c-4ff5-8774-d33f007e70ac",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794090313355
+      }
+    ],
+    "15. Part A revisions — create/login/identity hardening (manual-QA feedback)": [
+      {
+        "executionId": "ee8b0335-4f6c-4ff5-8774-d33f007e70ac",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794090313393
+      }
+    ],
+    "16.1 Fix the WebSocket presence-identity bug so calling works (PR-B1 / D-PR-B1)": [
+      {
+        "executionId": "7ad7539f-7759-4010-a9c5-37f2859d5396",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794092189684
+      },
+      {
+        "executionId": "7ad7539f-7759-4010-a9c5-37f2859d5396",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794092943412
+      }
+    ],
+    "16.2 Request mic on entering the home; verify + fix end-to-end audio (PR-B3 / D-PR-B3)": [
+      {
+        "executionId": "7ad7539f-7759-4010-a9c5-37f2859d5396",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794092947480
+      },
+      {
+        "executionId": "7ad7539f-7759-4010-a9c5-37f2859d5396",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794093461042
+      }
+    ],
+    "16.3 Old-school dialing: lift-first, inter-digit auto-dial, `#` sends, remove Call/Clear (PR-B4 / D-PR-B4)": [
+      {
+        "executionId": "7ad7539f-7759-4010-a9c5-37f2859d5396",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794093464885
+      },
+      {
+        "executionId": "7ad7539f-7759-4010-a9c5-37f2859d5396",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794093846227
+      }
+    ],
+    "16.4 Remove the on-hook/off-hook label and the Sound caption (PR-B5, PR-B2 / D-PR-B5, D-PR-B2)": [
+      {
+        "executionId": "7ad7539f-7759-4010-a9c5-37f2859d5396",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794093849861
+      },
+      {
+        "executionId": "7ad7539f-7759-4010-a9c5-37f2859d5396",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794094080411
+      }
+    ],
+    "16.5 DTMF tone on key press, sustained while held (PR-B6 / D-PR-B6)": [
+      {
+        "executionId": "7ad7539f-7759-4010-a9c5-37f2859d5396",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794094084009
+      },
+      {
+        "executionId": "7ad7539f-7759-4010-a9c5-37f2859d5396",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794094382116
+      }
+    ],
+    "16.6 Re-run suites + manual-QA recheck": [
+      {
+        "executionId": "7ad7539f-7759-4010-a9c5-37f2859d5396",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794094386223
+      },
+      {
+        "executionId": "7ad7539f-7759-4010-a9c5-37f2859d5396",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794094428199
+      }
+    ],
+    "16. Part B revisions — fix calling, old-school dialing, DTMF (manual-QA feedback)": [
+      {
+        "executionId": "7ad7539f-7759-4010-a9c5-37f2859d5396",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794094428238
+      }
+    ],
+    "17.1 Fix 2-party hangup teardown so hanging up ends the call for both homes (PR-C1 / D-PR-C1)": [
+      {
+        "executionId": "cbeb7d13-3b76-43b8-84a2-a286aede9d61",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794096771762
+      },
+      {
+        "executionId": "cbeb7d13-3b76-43b8-84a2-a286aede9d61",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794097232985
+      }
+    ],
+    "17.2 Dial pad: allow on-hook dialing + bring back the Call button (PR-C2, PR-C3 / D-PR-C2, D-PR-C3)": [
+      {
+        "executionId": "cbeb7d13-3b76-43b8-84a2-a286aede9d61",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794097246986
+      },
+      {
+        "executionId": "cbeb7d13-3b76-43b8-84a2-a286aede9d61",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794097433135
+      }
+    ],
+    "17.3 Keep the dialed number visible after placing the call (PR-C4 / D-PR-C4)": [
+      {
+        "executionId": "cbeb7d13-3b76-43b8-84a2-a286aede9d61",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794097436074
+      },
+      {
+        "executionId": "cbeb7d13-3b76-43b8-84a2-a286aede9d61",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794097637738
+      }
+    ],
+    "17.4 Continuous dial tone (PR-C5 / D-PR-C5)": [
+      {
+        "executionId": "cbeb7d13-3b76-43b8-84a2-a286aede9d61",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794097640365
+      },
+      {
+        "executionId": "cbeb7d13-3b76-43b8-84a2-a286aede9d61",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794097846015
+      }
+    ],
+    "17.5 `*55` echo/loopback test number (PR-C6 / D-PR-C6)": [
+      {
+        "executionId": "cbeb7d13-3b76-43b8-84a2-a286aede9d61",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794097858436
+      },
+      {
+        "executionId": "cbeb7d13-3b76-43b8-84a2-a286aede9d61",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794098583620
+      }
+    ],
+    "17.6 Re-run suites + manual-QA recheck": [
+      {
+        "executionId": "cbeb7d13-3b76-43b8-84a2-a286aede9d61",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794098587143
+      },
+      {
+        "executionId": "cbeb7d13-3b76-43b8-84a2-a286aede9d61",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794098638579
+      }
+    ],
+    "17. Part C revisions — call teardown bug, dialing UX, echo test (manual-QA feedback)": [
+      {
+        "executionId": "cbeb7d13-3b76-43b8-84a2-a286aede9d61",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794098638619
+      }
+    ],
+    "18. Part D revisions — presence/line-state scoping, phonebook live push, cross-host WebSocket (manual-QA feedback)": [
+      {
+        "executionId": "becc123d-b6ea-4f25-b2a2-1f19c9925599",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794152559580
+      },
+      {
+        "executionId": "becc123d-b6ea-4f25-b2a2-1f19c9925599",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794155541782
+      }
+    ],
+    "18. Part D revisie\")  - Implements requirements.md \"Pending Revisions — Part D\" (PR-D1..PR-D5) / design.md D-PR-D1..D-PR-D5. PR-D5 is a BUGct  - [ ] 18.1 Cross-host WebSocket: private-LAN origin allowlist + resilient client (PR-D5 / D-PR-D5)": [
+      {
+        "executionId": "becc123d-b6ea-4f25-b2a2-1f19c9925599",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794152559639
+      }
+    ],
+    "18.1 Cross-host WebSocket: private-LAN origin allowlist + resilient client (PR-D5 / D-PR-D5)": [
+      {
+        "executionId": "becc123d-b6ea-4f25-b2a2-1f19c9925599",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794152559667
+      },
+      {
+        "executionId": "becc123d-b6ea-4f25-b2a2-1f19c9925599",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794153945922
+      },
+      {
+        "executionId": "becc123d-b6ea-4f25-b2a2-1f19c9925599",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794154279360
+      }
+    ],
+    "18.6 Re-run suites + manual-QA recheck": [
+      {
+        "executionId": "becc123d-b6ea-4f25-b2a2-1f19c9925599",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794152559694
+      },
+      {
+        "executionId": "becc123d-b6ea-4f25-b2a2-1f19c9925599",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794155513152
+      },
+      {
+        "executionId": "becc123d-b6ea-4f25-b2a2-1f19c9925599",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794155541751
+      }
+    ],
+    "18.2 Scope Who's_On_The_Line to the same home + populate the dialing member (PR-D3 / D-PR-D3)": [
+      {
+        "executionId": "becc123d-b6ea-4f25-b2a2-1f19c9925599",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794154282833
+      },
+      {
+        "executionId": "becc123d-b6ea-4f25-b2a2-1f19c9925599",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794154621408
+      }
+    ],
+    "18.3 Shared-line lockout + whole-house line state (PR-D1 / D-PR-D1)": [
+      {
+        "executionId": "becc123d-b6ea-4f25-b2a2-1f19c9925599",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794154624946
+      },
+      {
+        "executionId": "becc123d-b6ea-4f25-b2a2-1f19c9925599",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794155007654
+      }
+    ],
+    "18.4 Phonebook live push over the presence socket (PR-D4 / D-PR-D4)": [
+      {
+        "executionId": "becc123d-b6ea-4f25-b2a2-1f19c9925599",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794155010948
+      },
+      {
+        "executionId": "becc123d-b6ea-4f25-b2a2-1f19c9925599",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794155330147
+      }
+    ],
+    "18.5 Remove the Dialing XXXXX indicator (PR-D2 / D-PR-D2)": [
+      {
+        "executionId": "becc123d-b6ea-4f25-b2a2-1f19c9925599",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794155333834
+      },
+      {
+        "executionId": "becc123d-b6ea-4f25-b2a2-1f19c9925599",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794155509548
+      }
+    ],
+    "19.1 LiveKit node IP so browsers can reach the media server (PR-E1 / D-PR-E1)": [
+      {
+        "executionId": "a634ff74-3ab6-4ae2-a0bc-f63aac686b24",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794234667910
+      },
+      {
+        "executionId": "a634ff74-3ab6-4ae2-a0bc-f63aac686b24",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794234743609
+      }
+    ],
+    "19.2 Play subscribed remote audio and handle blocked autoplay (PR-E2 / D-PR-E2)": [
+      {
+        "executionId": "a634ff74-3ab6-4ae2-a0bc-f63aac686b24",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794234748382
+      },
+      {
+        "executionId": "a634ff74-3ab6-4ae2-a0bc-f63aac686b24",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794235019664
+      }
+    ],
+    "19.3 Insecure-origin mic warning, Chrome flag docs, and visible audio errors (PR-E3, PR-E4 / D-PR-E3, D-PR-E4)": [
+      {
+        "executionId": "a634ff74-3ab6-4ae2-a0bc-f63aac686b24",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794235024580
+      },
+      {
+        "executionId": "a634ff74-3ab6-4ae2-a0bc-f63aac686b24",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794235343792
+      }
+    ],
+    "19.4 Admit the caller by the dialing member id (PR-E5 / D-PR-E5)": [
+      {
+        "executionId": "a634ff74-3ab6-4ae2-a0bc-f63aac686b24",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794235347977
+      },
+      {
+        "executionId": "a634ff74-3ab6-4ae2-a0bc-f63aac686b24",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794235655696
+      }
+    ],
+    "19.5 Disconnect hangs up on-the-line members immediately; state snapshot on connect (PR-E6 / D-PR-E6)": [
+      {
+        "executionId": "a634ff74-3ab6-4ae2-a0bc-f63aac686b24",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794235660307
+      },
+      {
+        "executionId": "a634ff74-3ab6-4ae2-a0bc-f63aac686b24",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794236352338
+      }
+    ],
+    "19.6 Call liveness sweep ends calls nobody is on (PR-E7 / D-PR-E7)": [
+      {
+        "executionId": "a634ff74-3ab6-4ae2-a0bc-f63aac686b24",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794236358933
+      },
+      {
+        "executionId": "a634ff74-3ab6-4ae2-a0bc-f63aac686b24",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794237940506
+      }
+    ],
+    "19.7 Re-run suites + two-laptop audio QA": [
+      {
+        "executionId": "a634ff74-3ab6-4ae2-a0bc-f63aac686b24",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794237945053
+      }
+    ],
+    "19. Part E revisions - call audio path and call state on refresh or dead clients (manual-QA feedback)": [
+      {
+        "executionId": "ed94b5b5-827c-4d3d-9f9a-3db213a4488c",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794318237891
+      }
+    ],
+    "20.1 All configuration from the environment (PR-F3, PR-F5 / D-PR-F3, D-PR-F5)": [
+      {
+        "executionId": "fcfa00b5-1472-4aa3-b23a-1cb2ec4917c2",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794321300379
+      },
+      {
+        "executionId": "fcfa00b5-1472-4aa3-b23a-1cb2ec4917c2",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794322843451
+      }
+    ],
+    "20.2 Browser learns the LiveKit URL from JOIN_ROOM (PR-F4 / D-PR-F4)": [
+      {
+        "executionId": "fcfa00b5-1472-4aa3-b23a-1cb2ec4917c2",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794322843509
+      },
+      {
+        "executionId": "fcfa00b5-1472-4aa3-b23a-1cb2ec4917c2",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794323181292
+      }
+    ],
+    "20.3 One image: the backend serves the built frontend (PR-F2 / D-PR-F2)": [
+      {
+        "executionId": "fcfa00b5-1472-4aa3-b23a-1cb2ec4917c2",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794323182222
+      },
+      {
+        "executionId": "fcfa00b5-1472-4aa3-b23a-1cb2ec4917c2",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794323582512
+      }
+    ],
+    "20.4 Voicemail recorded in the caller browser (PR-F6 / D-PR-F6)": [
+      {
+        "executionId": "fcfa00b5-1472-4aa3-b23a-1cb2ec4917c2",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794323582596
+      },
+      {
+        "executionId": "720ad465-cf04-42f4-b915-65e9af621c49",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794407414162
+      }
+    ],
+    "20.5 Local two-computer script (PR-F7 / D-PR-F7)": [
+      {
+        "executionId": "720ad465-cf04-42f4-b915-65e9af621c49",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794407414215
+      },
+      {
+        "executionId": "720ad465-cf04-42f4-b915-65e9af621c49",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794410440612
+      }
+    ],
+    "20.6 Render Blueprint and deployment docs (PR-F1, PR-F8 / D-PR-F1, D-PR-F8)": [
+      {
+        "executionId": "720ad465-cf04-42f4-b915-65e9af621c49",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794410440843
+      },
+      {
+        "executionId": "720ad465-cf04-42f4-b915-65e9af621c49",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794414292153
+      }
+    ],
+    "20.7 Re-run suites, local verification, and first deploy": [
+      {
+        "executionId": "720ad465-cf04-42f4-b915-65e9af621c49",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794414292232
+      }
+    ],
+    "21.1 Remove the star-55 test call everywhere (PR-G2 / D-PR-G2)": [
+      {
+        "executionId": "ac1c6619-9d8f-4943-80f1-76900cae8811",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794667225367
+      },
+      {
+        "executionId": "ac1c6619-9d8f-4943-80f1-76900cae8811",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794668579770
+      }
+    ],
+    "21.2 Dial pad fixes: Clear button, no instructions, mouse DTMF, lift to dial, hang up clears (PR-G3 / D-PR-G3)": [
+      {
+        "executionId": "ac1c6619-9d8f-4943-80f1-76900cae8811",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794668583269
+      },
+      {
+        "executionId": "ac1c6619-9d8f-4943-80f1-76900cae8811",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794669336657
+      }
+    ],
+    "21.3 Ringback tone and a realistic bell (PR-G4 / D-PR-G4)": [
+      {
+        "executionId": "ac1c6619-9d8f-4943-80f1-76900cae8811",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794669336996
+      },
+      {
+        "executionId": "ac1c6619-9d8f-4943-80f1-76900cae8811",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794669659975
+      }
+    ],
+    "21.4 Login screen and the create-home form (PR-G7 / D-PR-G7)": [
+      {
+        "executionId": "ac1c6619-9d8f-4943-80f1-76900cae8811",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794669661154
+      },
+      {
+        "executionId": "ac1c6619-9d8f-4943-80f1-76900cae8811",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794671959604
+      }
+    ],
+    "21.5 Western Electric 2554 phone (PR-G1 / D-PR-G1)": [
+      {
+        "executionId": "ac1c6619-9d8f-4943-80f1-76900cae8811",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794671960263
+      },
+      {
+        "executionId": "ac1c6619-9d8f-4943-80f1-76900cae8811",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794672317006
+      }
+    ],
+    "21.6 1960s-70s answering machine on the home screen (PR-G5 / D-PR-G5)": [
+      {
+        "executionId": "ac1c6619-9d8f-4943-80f1-76900cae8811",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794672317874
+      },
+      {
+        "executionId": "ac1c6619-9d8f-4943-80f1-76900cae8811",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794673937050
+      }
+    ],
+    "21.7 Home screen structure (PR-G6 / D-PR-G6)": [
+      {
+        "executionId": "ac1c6619-9d8f-4943-80f1-76900cae8811",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794673937721
+      },
+      {
+        "executionId": "ac1c6619-9d8f-4943-80f1-76900cae8811",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794674308136
+      }
+    ],
+    "21.8 Re-run suites and visual QA": [
+      {
+        "executionId": "ac1c6619-9d8f-4943-80f1-76900cae8811",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1794674308196
+      }
+    ],
+    "22.1 Greeting load, play, and reset (PR-H1 / D-PR-H1)": [
+      {
+        "executionId": "4a276d7f-fec8-4757-a8f2-757acf215862",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1795711493059
+      },
+      {
+        "executionId": "4a276d7f-fec8-4757-a8f2-757acf215862",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1795711500273
+      },
+      {
+        "executionId": "4a276d7f-fec8-4757-a8f2-757acf215862",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1795712260885
+      }
+    ],
+    "22.2 Presence strip above the phone (PR-H2 / D-PR-H2)": [
+      {
+        "executionId": "4a276d7f-fec8-4757-a8f2-757acf215862",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1795711493106
+      },
+      {
+        "executionId": "4a276d7f-fec8-4757-a8f2-757acf215862",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1795712261599
+      },
+      {
+        "executionId": "4a276d7f-fec8-4757-a8f2-757acf215862",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1795712485606
+      }
+    ],
+    "22.3 Old-school phone book (PR-H3 / D-PR-H3)": [
+      {
+        "executionId": "4a276d7f-fec8-4757-a8f2-757acf215862",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1795711493140
+      },
+      {
+        "executionId": "4a276d7f-fec8-4757-a8f2-757acf215862",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1795712486254
+      },
+      {
+        "executionId": "4a276d7f-fec8-4757-a8f2-757acf215862",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1795712962512
+      }
+    ],
+    "22.4 Home settings: rename and rekey (PR-H4 / D-PR-H4)": [
+      {
+        "executionId": "4a276d7f-fec8-4757-a8f2-757acf215862",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1795711493179
+      },
+      {
+        "executionId": "4a276d7f-fec8-4757-a8f2-757acf215862",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1795712961752
+      },
+      {
+        "executionId": "4a276d7f-fec8-4757-a8f2-757acf215862",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1795713877286
+      }
+    ],
+    "22.5 Re-run suites and visual QA": [
+      {
+        "executionId": "4a276d7f-fec8-4757-a8f2-757acf215862",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1795711493212
+      },
+      {
+        "executionId": "4a276d7f-fec8-4757-a8f2-757acf215862",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1795713877346
+      }
+    ],
+    "22.5 Tabbed device layout (PR-H5 / D-PR-H5)": [
+      {
+        "executionId": "9045cfad-371e-451f-be0b-2bbcfa3724cb",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1795724265592
+      },
+      {
+        "executionId": "9045cfad-371e-451f-be0b-2bbcfa3724cb",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1795724268751
+      },
+      {
+        "executionId": "9045cfad-371e-451f-be0b-2bbcfa3724cb",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1795724750130
+      }
+    ],
+    "22.6 Re-run suites and visual QA": [
+      {
+        "executionId": "9045cfad-371e-451f-be0b-2bbcfa3724cb",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1795724265638
+      },
+      {
+        "executionId": "9045cfad-371e-451f-be0b-2bbcfa3724cb",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1795724750715
+      }
+    ],
+    "23.1 README, gitignore, and module path": [
+      {
+        "executionId": "457925bf-f276-4991-a5d4-1c7201fdfff1",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1796224283248
+      },
+      {
+        "executionId": "457925bf-f276-4991-a5d4-1c7201fdfff1",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1796224463609
+      }
+    ],
+    "23. Release prep for the public GitHub repo": [
+      {
+        "executionId": "457925bf-f276-4991-a5d4-1c7201fdfff1",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1796224463657
+      }
+    ]
+  }
+}

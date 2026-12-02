@@ -1,0 +1,45 @@
+# golangci-lint configuration (v2 schema) for the Party Line backend.
+# Run with: golangci-lint run ./...
+version: "2"
+
+run:
+  timeout: 3m
+  tests: true
+
+linters:
+  enable:
+    - govet
+    - staticcheck
+    - errcheck
+    - ineffassign
+    - unused
+    - revive
+    - misspell
+    - unconvert
+    - bodyclose
+  settings:
+    revive:
+      rules:
+        - name: exported
+          disabled: true
+  exclusions:
+    rules:
+      # Scaffolded service methods return a shared "not implemented" error
+      # until later tasks fill them in; don't flag their unused parameters yet.
+      - path: partyline/services/.*\.go
+        linters:
+          - revive
+        text: "unused-parameter"
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/odannyc/partyline
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0

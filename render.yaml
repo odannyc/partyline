@@ -1,0 +1,78 @@
+# Render Blueprint for Party Line (PR-F1). Field reference:
+# https://render.com/docs/blueprint-spec (JSON schema:
+# https://render.com/schema/render.yaml.json).
+#
+# Topology: one Docker web service (the Go backend serving the built SPA,
+# /api, /ws, and /healthz on Render's $PORT), one Render Postgres database, and
+# a persistent disk for greeting and voicemail audio. Call media runs on
+# LiveKit Cloud: Render services expose one HTTP port and no inbound UDP, so
+# they cannot carry WebRTC media.
+#
+# Secrets are never committed: the four LiveKit values use `sync: false`, so
+# Render prompts for them in the dashboard when the Blueprint is first created.
+# PORT and RENDER_EXTERNAL_URL are provided by Render; the backend listens on
+# PORT and adds the RENDER_EXTERNAL_URL host to its WebSocket origin allowlist,
+# so neither PORT nor PARTYLINE_PUBLIC_URL is set here.
+
+services:
+  - type: web
+    name: party-line
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    # Paid plan: persistent disks require one, and free web services spin
+    # down when idle, which drops every WebSocket.
+    plan: starter
+    region: oregon
+    # A service with a persistent disk cannot scale past one instance. Live
+    # call state is also in memory, so the app must run as exactly one.
+    numInstances: 1
+    healthCheckPath: /healthz
+    disk:
+      name: partyline-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PARTYLINE_STORE_DRIVER
+        value: postgres
+      - key: PARTYLINE_DATABASE_URL
+        fromDatabase:
+          name: party-line-db
+          property: connectionString
+      # A subdirectory of the disk mount. The mount is root-owned; the image's
+      # entrypoint creates this directory and hands it to the app user before
+      # dropping root (scripts/docker-entrypoint.sh).
+      - key: PARTYLINE_STORAGE_DIR
+        value: /var/data/partyline
+      # Never ship the demo homes: their house keys are published in the README.
+      - key: PARTYLINE_SEED_DEMO
+        value: "false"
+      # Render terminates HTTPS, so the session cookie is Secure.
+      - key: PARTYLINE_COOKIE_SECURE
+        value: "true"
+      - key: PARTYLINE_WS_ALLOW_PRIVATE_LAN
+        value: "false"
+      # LiveKit Cloud. Both URLs are the project's wss:// URL, e.g.
+      # wss://<project>.livekit.cloud: the backend and browsers reach the same
+      # host.
+      - key: PARTYLINE_LIVEKIT_URL
+        sync: false
+      - key: PARTYLINE_LIVEKIT_PUBLIC_URL
+        sync: false
+      - key: PARTYLINE_LIVEKIT_API_KEY
+        sync: false
+      - key: PARTYLINE_LIVEKIT_API_SECRET
+        sync: false
+
+databases:
+  - name: party-line-db
+    # Smallest paid instance. Render's free Postgres expires 30 days after
+    # creation and is deleted after a 14-day grace period, taking every home
+    # with it.
+    plan: basic-256mb
+    region: oregon
+    postgresMajorVersion: "16"
+    # Must be 1 or a multiple of 5; the schema is a handful of small tables.
+    diskSizeGB: 1
+    databaseName: partyline
+    user: partyline

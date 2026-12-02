@@ -1,0 +1,4 @@
+dist
+dist-tsconfig-node
+node_modules
+coverage
