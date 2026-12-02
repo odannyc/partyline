@@ -519,3 +519,8 @@ These are explicitly out of MVP acceptance scope and recorded as future directio
     - Add a root .gitignore for local junk (.DS_Store, .env and .env.*, bin, coverage, logs, editor folders) that does not ignore .kiro
     - Update README for Parts G and H: login and create-home flow with the key shown only at creation, the Western Electric style wall phone, ringback and bell, answering machine with greeting review, address-book phone book, presence strip, device tabs, and Configure home; fix the stale key and phonebook wording and the feature flow
     - _Requirements: PR-F8, PR-G1..PR-G7, PR-H1..PR-H5_
+  - [x] 23.2 Short README, details moved to docs
+    - README keeps only what the project is, a short feature list, quick start with demo homes, links to the docs, the .kiro note, and the license; plain wording with no pitch
+    - Move the details into docs/features.md, docs/development.md (local, two computers, hot reload, make targets, environment variables, tests), docs/deployment.md (Render, known limits), and docs/architecture.md, keeping their content accurate
+    - Update every pointer to moved README sections (the mic warning text in HomeScreen and its tests, docker-compose and render.yaml comments, config comments, dev-up.sh output) and check all relative links
+    - _Requirements: PR-F8_

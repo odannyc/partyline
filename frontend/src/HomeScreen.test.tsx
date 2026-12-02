@@ -583,6 +583,7 @@ describe("HomeScreen microphone availability warning (PR-E3)", () => {
     expect(warning).toHaveTextContent(window.location.origin);
     expect(warning).toHaveTextContent(/HTTPS or localhost/i);
     expect(warning).toHaveTextContent(/calling between two computers/i);
+    expect(warning).toHaveTextContent("docs/development.md");
   });
 
   it("shows a shorter warning when the browser has no mic support", async () => {

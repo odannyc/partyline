@@ -626,7 +626,7 @@ export function HomeScreen({
         {mic !== "ok" && (
           <p className="mic-warning" role="alert" data-testid="mic-warning">
             {mic === "insecure-origin"
-              ? `Your microphone is unavailable on this address (${pageOrigin()}). Browsers only allow the mic on HTTPS or localhost. See the README section \u201cCalling between two computers\u201d for the Chrome flag workaround.`
+              ? `Your microphone is unavailable on this address (${pageOrigin()}). Browsers only allow the mic on HTTPS or localhost. See \u201cCalling between two computers\u201d in docs/development.md for the Chrome flag workaround.`
               : "Your microphone is unavailable: this browser doesn\u2019t support microphone access. Try a current version of Chrome."}
           </p>
         )}

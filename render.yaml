@@ -44,7 +44,8 @@ services:
       # dropping root (scripts/docker-entrypoint.sh).
       - key: PARTYLINE_STORAGE_DIR
         value: /var/data/partyline
-      # Never ship the demo homes: their house keys are published in the README.
+      # Never ship the demo homes: their house keys are published in the README
+      # quick start (and docs/development.md). Setup steps: docs/deployment.md.
       - key: PARTYLINE_SEED_DEMO
         value: "false"
       # Render terminates HTTPS, so the session cookie is Secure.

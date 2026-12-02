@@ -1356,6 +1356,18 @@
         "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
         "timestamp": 1796224463657
       }
+    ],
+    "23.2 Short README, details moved to docs": [
+      {
+        "executionId": "0fd0242e-d315-4bc6-af2d-34d56dc3d135",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1796225357656
+      },
+      {
+        "executionId": "0fd0242e-d315-4bc6-af2d-34d56dc3d135",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1796225587601
+      }
     ]
   }
 }

@@ -33,7 +33,8 @@ services:
   # candidate. Without it LiveKit advertises the container's Docker bridge IP
   # (e.g. 172.19.0.2), which no browser can reach, so no media flows. The
   # default 127.0.0.1 works for a single machine; for calls between computers
-  # set PARTYLINE_LAN_IP to the host's LAN IP (see README).
+  # set PARTYLINE_LAN_IP to the host's LAN IP (see "Calling between two
+  # computers" in docs/development.md).
   livekit:
     image: livekit/livekit-server:v1.13
     command: --dev --bind 0.0.0.0 --node-ip ${PARTYLINE_LAN_IP:-127.0.0.1}
@@ -69,7 +70,8 @@ services:
       PARTYLINE_LIVEKIT_API_KEY: "devkey"
       PARTYLINE_LIVEKIT_API_SECRET: "devsecret"
       PARTYLINE_STORAGE_DIR: "/data/partyline"
-      # Seed the demo homes (their house keys are in the README). Off by
+      # Seed the demo homes (their house keys are in the README quick start
+      # and docs/development.md). Off by
       # default in code; production never turns it on.
       PARTYLINE_SEED_DEMO: "true"
       # Plain HTTP locally, so the session cookie must not be Secure.

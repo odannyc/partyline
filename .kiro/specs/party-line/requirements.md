@@ -460,7 +460,7 @@ Decisions: the app (Go backend + built frontend) and Postgres run on Render, wit
 - Two-computer testing on a LAN SHALL need no edits to any file: `scripts/dev-up.sh` SHALL detect the host LAN IP, export it as `PARTYLINE_LAN_IP` plus the matching public LiveKit URL, start the stack, and print the URL to open on the other computer. Without the script, `docker compose up` SHALL still work for single-machine use with loopback defaults.
 
 ### PR-F8: Deployment documentation
-- THE README SHALL include a "Deploy to Render" section: create a LiveKit Cloud project and copy its URL, API key, and secret; deploy the Blueprint; enter the secrets; verify the health check and a two-home call. It SHALL also list the known limits from PR-F1.
+- THE deployment guide (`docs/deployment.md`, linked from the README) SHALL include a "Deploy to Render" section: create a LiveKit Cloud project and copy its URL, API key, and secret; deploy the Blueprint; enter the secrets; verify the health check and a two-home call. It SHALL also list the known limits from PR-F1.
 
 ## Pending Revisions — Part G: UI/UX revamp, home creation form, call sounds, remove the test call
 

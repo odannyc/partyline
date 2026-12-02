@@ -93,7 +93,8 @@ type Config struct {
 
 	// SeedDemo controls whether the composition root seeds the fixed set of
 	// demo homes at startup (Req 16.6). It defaults to OFF (PR-F5): the demo
-	// homes' house keys are published in the README, so a production deploy
+	// homes' house keys are published in the README quick start (and in
+	// docs/development.md), so a production deploy
 	// must never ship them. Local compose turns it on with
 	// PARTYLINE_SEED_DEMO=true. The seed is idempotent, so leaving it on across
 	// restarts never duplicates or errors.
