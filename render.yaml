@@ -16,9 +16,9 @@
 #
 # Secrets are never committed: the four LiveKit values use `sync: false`, so
 # Render prompts for them in the dashboard when the Blueprint is first created.
-# PORT and RENDER_EXTERNAL_URL are provided by Render; the backend listens on
-# PORT and adds the RENDER_EXTERNAL_URL host to its WebSocket origin allowlist,
-# so neither PORT nor PARTYLINE_PUBLIC_URL is set here.
+# PORT is provided by Render. PARTYLINE_PUBLIC_URL is the custom domain the
+# browsers use; its host is the WebSocket origin the backend allows. Without it
+# the backend falls back to RENDER_EXTERNAL_URL (the onrender.com address).
 
 services:
   - type: web
@@ -52,6 +52,10 @@ services:
         value: "true"
       - key: PARTYLINE_WS_ALLOW_PRIVATE_LAN
         value: "false"
+      # The public address browsers open. www.partyline.live redirects here,
+      # so this is the only origin that opens the WebSocket.
+      - key: PARTYLINE_PUBLIC_URL
+        value: https://partyline.live
       # Render's edge (Cloudflare) sets True-Client-IP and overwrites any value
       # a client sends, so it is the only header trusted for the rate-limit
       # client IP. X-Forwarded-For is client-controlled and never read.

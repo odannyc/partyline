@@ -9,8 +9,11 @@ The Blueprint in [`render.yaml`](../render.yaml) runs everything on
 [Render's free plans](https://render.com/docs/free): one Docker web service (this repo's
 [`Dockerfile`](../Dockerfile), Oregon region) and a Render Postgres 16 database. Call media runs
 on [LiveKit Cloud](https://cloud.livekit.io), because a Render service exposes one HTTP port and
-no inbound UDP, so it can't carry WebRTC media. There's no custom domain; the app is served at
-its default `https://<service>.onrender.com` address.
+no inbound UDP, so it can't carry WebRTC media. The app is served at the custom domain
+<https://partyline.live>, added on the service's **Settings > Custom Domains** page.
+`PARTYLINE_PUBLIC_URL` in `render.yaml` names that domain, because the backend only accepts
+WebSocket connections from the origin it names. If you deploy your own copy, set it to your
+domain, or remove it to use the default `https://<service>.onrender.com` address.
 
 For what each variable does, see [Environment variables](development.md#environment-variables).
 
@@ -39,8 +42,8 @@ For what each variable does, see [Environment variables](development.md#environm
    service's **Environment** page.
 4. **Deploy, then verify.** Apply the Blueprint and wait for the first deploy to go live. The
    backend applies migrations at startup, so there's no separate migration step. Then:
-   - `curl https://<service>.onrender.com/healthz` returns `{"status":"ok"}`.
-   - Make a two-home call: open the onrender.com URL in two browsers that don't share cookies
+   - `curl https://partyline.live/healthz` returns `{"status":"ok"}`.
+   - Make a two-home call: open the site in two browsers that don't share cookies
      (two computers, or a normal and a private window), create a home in each (demo seeding is
      off in production), and dial one home's number from the other. The site is HTTPS, so the
      microphone works without the Chrome flag needed for local LAN testing.
