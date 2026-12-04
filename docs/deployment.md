@@ -1,28 +1,42 @@
 # Deployment
 
-How to deploy Party Line to Render, and the limits of that setup. Back to the
+How to deploy Party Line to Render for a demo, and the limits of that setup. Back to the
 [README](../README.md).
 
 ## Deploy to Render
 
-Production runs on [Render](https://render.com) from the Blueprint in
-[`render.yaml`](../render.yaml): one Docker web service (this repo's
-[`Dockerfile`](../Dockerfile), `starter` plan, Oregon region) with a 1 GB persistent disk at
-`/var/data`, plus a Render Postgres 16 database (`basic-256mb`). Call media runs on
-[LiveKit Cloud](https://cloud.livekit.io), because a Render service exposes one HTTP port and no
-inbound UDP, so it can't carry WebRTC media. There's no custom domain; the app is served at its
-default `https://<service>.onrender.com` address.
+The Blueprint in [`render.yaml`](../render.yaml) runs everything on
+[Render's free plans](https://render.com/docs/free): one Docker web service (this repo's
+[`Dockerfile`](../Dockerfile), Oregon region) and a Render Postgres 16 database. Call media runs
+on [LiveKit Cloud](https://cloud.livekit.io), because a Render service exposes one HTTP port and
+no inbound UDP, so it can't carry WebRTC media. There's no custom domain; the app is served at
+its default `https://<service>.onrender.com` address.
 
 For what each variable does, see [Environment variables](development.md#environment-variables).
 
-1. **Create a LiveKit Cloud project.** In the LiveKit Cloud dashboard, create a project and copy
-   its WebSocket URL (`wss://<project>.livekit.cloud`), an API key, and its API secret.
+1. **Create a LiveKit Cloud project.** Sign up at [cloud.livekit.io](https://cloud.livekit.io)
+   and create a project. Then open the project's **Settings > API Keys** page and click
+   **Create key**. The dialog shows three values; copy all of them before closing it, because
+   the secret is shown only once:
+   - the **WebSocket URL** (`wss://<project>.livekit.cloud`)
+   - the **API Key**
+   - the **API Secret**
+
+   If you lose the secret, delete the key and create a new one.
 2. **Create the Blueprint.** In the Render Dashboard, choose **New > Blueprint** and connect this
-   repository. Render reads `render.yaml` and lists the web service, the disk, and the database.
+   repository. Render reads `render.yaml` and lists the web service and the database.
 3. **Enter the LiveKit values when prompted.** Render asks for the four `sync: false` variables:
-   `PARTYLINE_LIVEKIT_URL` and `PARTYLINE_LIVEKIT_PUBLIC_URL` (both the `wss://` URL),
-   `PARTYLINE_LIVEKIT_API_KEY`, and `PARTYLINE_LIVEKIT_API_SECRET`. Render only prompts during
-   the first Blueprint creation; change them later on the service's **Environment** page.
+
+   | Variable                       | Value                        |
+   | ------------------------------ | ---------------------------- |
+   | `PARTYLINE_LIVEKIT_URL`        | the WebSocket URL            |
+   | `PARTYLINE_LIVEKIT_PUBLIC_URL` | the same WebSocket URL       |
+   | `PARTYLINE_LIVEKIT_API_KEY`    | the API Key                  |
+   | `PARTYLINE_LIVEKIT_API_SECRET` | the API Secret               |
+
+   Both URLs are the same because the backend and the browsers reach the same LiveKit Cloud
+   host. Render only prompts during the first Blueprint creation; change the values later on the
+   service's **Environment** page.
 4. **Deploy, then verify.** Apply the Blueprint and wait for the first deploy to go live. The
    backend applies migrations at startup, so there's no separate migration step. Then:
    - `curl https://<service>.onrender.com/healthz` returns `{"status":"ok"}`.
@@ -30,26 +44,33 @@ For what each variable does, see [Environment variables](development.md#environm
      (two computers, or a normal and a private window), create a home in each (demo seeding is
      off in production), and dial one home's number from the other. The site is HTTPS, so the
      microphone works without the Chrome flag needed for local LAN testing.
-5. **Costs.** You pay Render for the `starter` web service, the `basic-256mb` Postgres instance,
-   and the 1 GB disk; see [Render pricing](https://render.com/pricing). The free plans don't fit:
-   free web services can't attach a disk and spin down when idle (dropping every WebSocket), and
-   free Postgres expires after 30 days. LiveKit Cloud's free Build tier includes 5,000 WebRTC
-   participant minutes a month; see [LiveKit pricing](https://livekit.com/pricing).
+5. **Costs.** Nothing, as long as you stay within the free limits. Render gives each workspace
+   750 free instance hours a month, which covers one service running all month. LiveKit Cloud's
+   free Build tier includes 5,000 WebRTC participant minutes a month; see
+   [LiveKit pricing](https://livekit.com/pricing).
 
-The Render disk is mounted owned by root, while the server runs as the unprivileged `partyline`
-user (uid 10001). The image's entrypoint
-([`scripts/docker-entrypoint.sh`](../scripts/docker-entrypoint.sh)) starts as root, creates
-`PARTYLINE_STORAGE_DIR`, hands it to `partyline`, and then runs the server as that user.
+The image's entrypoint ([`scripts/docker-entrypoint.sh`](../scripts/docker-entrypoint.sh))
+starts as root, makes sure `PARTYLINE_STORAGE_DIR` exists and belongs to the unprivileged
+`partyline` user (uid 10001), and then runs the server as that user.
 
 ## Known limits
 
-- **Single instance.** Live call state (lines, rings, who's on the line) is held in memory, and
-  a Render disk attaches to exactly one instance, so the service can't scale out.
-- **Deploys end calls in progress.** A service with a disk can't do zero-downtime deploys:
-  Render stops the old instance before starting the new one. Calls in progress drop, and clients
-  reconnect automatically when the new instance is up.
-- **Voicemail in progress during a deploy is lost.** Voicemail tokens live in memory, so a
-  message being recorded when the instance restarts can't be uploaded. Only that one message is
-  lost.
-- **Disk backups are daily snapshots.** Render snapshots the disk every 24 hours and keeps
-  snapshots for 7 days. Greetings or messages written since the last snapshot are not in it.
+These come from the free plans and from keeping live state in memory.
+
+- **Spins down when idle.** After 15 minutes with no traffic, Render stops the service. The next
+  visitor sees a Render loading page for about a minute while it starts again. An open Party
+  Line tab keeps the service awake, because its WebSocket messages count as traffic.
+- **Audio doesn't survive a restart.** Free services have no persistent disk, so greetings and
+  voicemail, stored as files under `PARTYLINE_STORAGE_DIR`, are lost whenever the service spins
+  down, restarts, or redeploys. Homes, members, phone books, and logins are in Postgres and are
+  kept.
+- **Restarts end calls in progress.** Live call state (lines, rings, who's on the line) and
+  voicemail upload tokens are held in memory. A spin-down, redeploy, or restart drops calls in
+  progress and any message being recorded; clients reconnect automatically when the service is
+  back. Render may restart a free service at any time.
+- **Single instance.** Because call state is in memory, the service must run as exactly one
+  instance.
+- **The database expires.** A free Render Postgres database expires 30 days after it's created
+  and is deleted 14 days after that, along with every home. It has no backups. To keep the data,
+  upgrade the database to a paid plan before it expires.
+- **Small instance.** The free web service has 0.1 CPU and 512 MB of RAM, enough for a demo.

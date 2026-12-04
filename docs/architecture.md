@@ -34,7 +34,8 @@ render.yaml          Render Blueprint (production)
   short-lived, single-use voicemail token. The browser plays the callee's greeting, records the
   message, and uploads it with that token.
 - **Storage.** Greetings and voicemail are files under `PARTYLINE_STORAGE_DIR`: a Docker volume
-  locally, a Render persistent disk in production.
+  locally, and the instance's own disk in production, where they are lost on restart (see
+  [Known limits](deployment.md#known-limits)).
 
 See [Development](development.md) for running and testing the code, and
 [Deployment](deployment.md) for production.
