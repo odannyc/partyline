@@ -3,10 +3,16 @@
 # https://render.com/schema/render.yaml.json).
 #
 # Topology: one Docker web service (the Go backend serving the built SPA,
-# /api, /ws, and /healthz on Render's $PORT), one Render Postgres database, and
-# a persistent disk for greeting and voicemail audio. Call media runs on
-# LiveKit Cloud: Render services expose one HTTP port and no inbound UDP, so
-# they cannot carry WebRTC media.
+# /api, /ws, and /healthz on Render's $PORT) and one Render Postgres database,
+# both on Render's free plans. Call media runs on LiveKit Cloud: Render
+# services expose one HTTP port and no inbound UDP, so they cannot carry WebRTC
+# media.
+#
+# Free plans are fine for a demo, with these limits (https://render.com/docs/free):
+# the service spins down after 15 minutes with no traffic and takes about a
+# minute to wake; it has no persistent disk, so greeting and voicemail audio
+# is lost on every restart, redeploy, or spin-down; and the free database
+# expires 30 days after creation (deleted after a further 14 days).
 #
 # Secrets are never committed: the four LiveKit values use `sync: false`, so
 # Render prompts for them in the dashboard when the Blueprint is first created.
@@ -20,18 +26,12 @@ services:
     runtime: docker
     dockerfilePath: ./Dockerfile
     dockerContext: .
-    # Paid plan: persistent disks require one, and free web services spin
-    # down when idle, which drops every WebSocket.
-    plan: starter
+    plan: free
     region: oregon
-    # A service with a persistent disk cannot scale past one instance. Live
-    # call state is also in memory, so the app must run as exactly one.
+    # Live call state is in memory, so the app must run as exactly one
+    # instance.
     numInstances: 1
     healthCheckPath: /healthz
-    disk:
-      name: partyline-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: PARTYLINE_STORE_DRIVER
         value: postgres
@@ -39,11 +39,10 @@ services:
         fromDatabase:
           name: party-line-db
           property: connectionString
-      # A subdirectory of the disk mount. The mount is root-owned; the image's
-      # entrypoint creates this directory and hands it to the app user before
-      # dropping root (scripts/docker-entrypoint.sh).
+      # The image's own storage directory. Free services have no persistent
+      # disk, so audio here is lost whenever the instance restarts.
       - key: PARTYLINE_STORAGE_DIR
-        value: /var/data/partyline
+        value: /data/partyline
       # Never ship the demo homes: their house keys are published in the README
       # quick start (and docs/development.md). Setup steps: docs/deployment.md.
       - key: PARTYLINE_SEED_DEMO
@@ -67,13 +66,9 @@ services:
 
 databases:
   - name: party-line-db
-    # Smallest paid instance. Render's free Postgres expires 30 days after
-    # creation and is deleted after a 14-day grace period, taking every home
-    # with it.
-    plan: basic-256mb
+    # Free: fixed 1 GB, no backups, expires 30 days after creation.
+    plan: free
     region: oregon
     postgresMajorVersion: "16"
-    # Must be 1 or a multiple of 5; the schema is a handful of small tables.
-    diskSizeGB: 1
     databaseName: partyline
     user: partyline
