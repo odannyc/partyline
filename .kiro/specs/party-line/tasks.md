@@ -524,3 +524,12 @@ These are explicitly out of MVP acceptance scope and recorded as future directio
     - Move the details into docs/features.md, docs/development.md (local, two computers, hot reload, make targets, environment variables, tests), docs/deployment.md (Render, known limits), and docs/architecture.md, keeping their content accurate
     - Update every pointer to moved README sections (the mic warning text in HomeScreen and its tests, docker-compose and render.yaml comments, config comments, dev-up.sh output) and check all relative links
     - _Requirements: PR-F8_
+
+- [x] 24. Property-based tests for the design correctness properties
+  - Uses pgregory.net/rapid in the Go test suite; each test names the design property and requirements it checks; tests only, no behavior changes unless a property finds a real bug
+  - [x] 24.1 Property-based tests with rapid
+    - House key: normalizing is idempotent; a key is valid exactly when its normalized form is 8 hex characters; generated keys are always valid; Go normalization agrees with the frontend rules (Property 3 support, PR-3, PR-G7)
+    - Home number and names: generated home numbers are always 5 digits and at least 10000; home and member name normalization is idempotent and validity matches the documented length bounds (Property 4 as revised by PR-2, PR-7, PR-G7)
+    - Call service state machine with rapid: random sequences of dial, pickup, hangup, and disconnect across a few homes and members keep at most one active call per home line, and a present member picking up an Active line joins it instead of getting Busy (Properties 1 and 2)
+    - Auth sessions: random issue, resolve, and revoke sequences; a revoked token never resolves, revoking one session leaves the others resolvable, and a resolved session returns the home that logged in (Property 8)
+    - _Requirements: 1.1, 2.2, 10.1, 11.1, 11.5, 18.6, 18.9, PR-2, PR-3, PR-7, PR-G7_

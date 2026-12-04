@@ -1368,6 +1368,25 @@
         "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
         "timestamp": 1796225587601
       }
+    ],
+    "24.1 Property-based tests with rapid": [
+      {
+        "executionId": "5d77fb36-f86b-4ffb-baf8-5b103156b0e2",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1796391741484
+      },
+      {
+        "executionId": "5d77fb36-f86b-4ffb-baf8-5b103156b0e2",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1796392260317
+      }
+    ],
+    "24. Property-based tests for the design correctness properties": [
+      {
+        "executionId": "5d77fb36-f86b-4ffb-baf8-5b103156b0e2",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1796392260436
+      }
     ]
   }
 }
