@@ -78,6 +78,7 @@ type stubHome struct {
 	createCalls int
 	createName  string
 	createKey   models.HouseKey
+	createIP    string
 	// homeName is returned by HomeName (the whoami header name, PR-G7).
 	homeName string
 	// renameErr / rekeyErr, when non-nil, are returned by RenameHome /
@@ -87,12 +88,17 @@ type stubHome struct {
 	rekeyErr   error
 	rekeyCalls int
 	rekeyToken string
+	// identifyCalls / identifyHome record IdentifyMember invocations so a test
+	// can assert no member is written on a rejected request (task 25.1).
+	identifyCalls int
+	identifyHome  models.HomeNumber
 }
 
-func (s *stubHome) CreateHome(_ context.Context, name string, key models.HouseKey) (services.CreatedHome, error) {
+func (s *stubHome) CreateHome(_ context.Context, name string, key models.HouseKey, ip string) (services.CreatedHome, error) {
 	s.createCalls++
 	s.createName = name
 	s.createKey = key
+	s.createIP = ip
 	if s.createErr != nil {
 		return services.CreatedHome{}, s.createErr
 	}
@@ -120,8 +126,10 @@ func (s *stubHome) Login(context.Context, models.HomeNumber, models.HouseKey, st
 	}
 	return services.Session{}, nil
 }
-func (s *stubHome) IdentifyMember(context.Context, models.HomeNumber, string) (models.Member, error) {
-	return models.Member{}, nil
+func (s *stubHome) IdentifyMember(_ context.Context, home models.HomeNumber, name string) (models.Member, error) {
+	s.identifyCalls++
+	s.identifyHome = home
+	return models.Member{ID: "m-1", Home: home, Name: name}, nil
 }
 func (s *stubHome) AddContact(context.Context, models.HomeNumber, string, models.HomeNumber) (models.Contact, error) {
 	return models.Contact{}, nil

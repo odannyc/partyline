@@ -104,6 +104,10 @@ var (
 	// unrevoked session yields this sentinel so the server layer can translate
 	// it to 401 without matching on error strings (Req 18.5).
 	ErrSessionInvalid = errors.New("partyline/services: session invalid or expired")
+	// ErrMemberNotInHome is returned by PresenceService.Join when the member id
+	// is not a member of the session's home, so one home's session can never
+	// mark a member present (or show it in "who's home") elsewhere (PR-4).
+	ErrMemberNotInHome = errors.New("partyline/services: member does not belong to this home")
 )
 
 // CreatedHome is returned once when a home is created: the plaintext key is
@@ -142,8 +146,9 @@ type HomeService interface {
 	// trimming) creates an unnamed home, otherwise it must be 1..50 characters
 	// (ErrInvalidHomeName). key is the optional member-chosen house key: ""
 	// generates one, otherwise it must normalize to 8 hex characters
-	// (ErrInvalidHouseKey). Only the key's hash is stored.
-	CreateHome(ctx context.Context, name string, key models.HouseKey) (CreatedHome, error)
+	// (ErrInvalidHouseKey). Only the key's hash is stored. ip is the client IP;
+	// each IP has its own create-home budget (ErrThrottled once spent).
+	CreateHome(ctx context.Context, name string, key models.HouseKey, ip string) (CreatedHome, error)
 	// HomeName returns the display name of home ("" for an unnamed home), or
 	// ErrNumberNotInService when the home does not exist.
 	HomeName(ctx context.Context, home models.HomeNumber) (string, error)

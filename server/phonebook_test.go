@@ -26,7 +26,7 @@ type phonebookHome struct {
 	mutateErr error
 }
 
-func (h *phonebookHome) CreateHome(context.Context, string, models.HouseKey) (services.CreatedHome, error) {
+func (h *phonebookHome) CreateHome(context.Context, string, models.HouseKey, string) (services.CreatedHome, error) {
 	return services.CreatedHome{}, nil
 }
 func (h *phonebookHome) HomeName(context.Context, models.HomeNumber) (string, error) {

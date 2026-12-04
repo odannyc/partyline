@@ -136,6 +136,7 @@ Durations accept a Go duration (`30s`) or a whole number of seconds.
 | `PARTYLINE_WEB_DIR`              | Directory of the built frontend to serve. Empty serves no SPA (API only).                                  | No                                | empty                                    | `/app/web` (set by the image)                                           | `/app/web` (set by the image)                         |
 | `PARTYLINE_PRESENCE_TIMEOUT`     | How long a session stays present after its last heartbeat.                                                 | No                                | `30s`                                    | unset                                                                   | unset                                                 |
 | `PARTYLINE_RING_TIMEOUT`         | How long a call rings before the answering machine picks up.                                               | No                                | `20s`                                    | Forwarded from the host shell; empty uses the default                   | unset                                                 |
+| `PARTYLINE_CLIENT_IP_HEADER`     | The one header trusted for the client IP that keys the login and create-home rate limits. Set it only behind a proxy that overwrites it. Empty uses the connection IP. | No | empty | unset (the integration suite forwards `X-Forwarded-For` from the host) | `True-Client-IP` |
 
 `make run` sets its own local values for a native backend (LiveKit at `ws://localhost:7880`,
 Postgres at `localhost:5432`); see the `run` target in the [`Makefile`](../Makefile).
@@ -162,10 +163,11 @@ The black-box integration suite skips when no backend is reachable, so it passes
 `go test ./...`. The tests that need the **live stack** (real backend + Postgres + LiveKit) are
 gated behind the `docker` build tag. They cover the full flow end to end, including ring-out to
 the answering machine and a voicemail upload. Start the stack with a short ring timeout so the
-ring-out test doesn't wait the default 20 seconds:
+ring-out test doesn't wait the default 20 seconds, and trust `X-Forwarded-For` so each test
+client gets its own rate-limit budget (only for this local stack; never in production):
 
 ```sh
-PARTYLINE_RING_TIMEOUT=3s docker compose up --build -d
+PARTYLINE_RING_TIMEOUT=3s PARTYLINE_CLIENT_IP_HEADER=X-Forwarded-For docker compose up --build -d
 go test -tags docker ./integrationtests/...
 ```
 

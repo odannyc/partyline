@@ -52,6 +52,11 @@ services:
         value: "true"
       - key: PARTYLINE_WS_ALLOW_PRIVATE_LAN
         value: "false"
+      # Render's edge (Cloudflare) sets True-Client-IP and overwrites any value
+      # a client sends, so it is the only header trusted for the rate-limit
+      # client IP. X-Forwarded-For is client-controlled and never read.
+      - key: PARTYLINE_CLIENT_IP_HEADER
+        value: True-Client-IP
       # LiveKit Cloud. Both URLs are the project's wss:// URL, e.g.
       # wss://<project>.livekit.cloud: the backend and browsers reach the same
       # host.

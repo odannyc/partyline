@@ -106,9 +106,20 @@ func TestFullFlowCreateLoginIdentify(t *testing.T) {
 	// 3. Identify a member through the public API ("who are you?"). The id is
 	//    echoed back; the WS member identity itself comes from the session's
 	//    remembered name set at login, exercised by the call journeys.
-	member := identify(t, home.HomeNumber, "alex")
+	member := c.identify("alex")
 	if member.HomeNumber != home.HomeNumber {
 		t.Fatalf("identify home = %d, want %d", member.HomeNumber, home.HomeNumber)
+	}
+
+	// Identify is protected (task 25.1, PR-4): without a session cookie it is
+	// 401 and no member is written.
+	anon := newClient(t)
+	status, raw = anon.do(http.MethodPost, "/api/members", jsonBody(t, map[string]any{
+		"homeNumber": home.HomeNumber,
+		"name":       "intruder",
+	}), "application/json")
+	if status != http.StatusUnauthorized {
+		t.Fatalf("identify without a cookie status = %d, want 401 (body: %s)", status, raw)
 	}
 
 	// The logged-in session resolves to this home over whoami (the restore

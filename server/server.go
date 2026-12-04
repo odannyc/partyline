@@ -55,6 +55,10 @@ type Deps struct {
 	// config (PARTYLINE_WEB_DIR); the container image sets it to its own
 	// asset directory.
 	WebDir string
+	// ClientIPHeader names the only request header trusted for the client IP
+	// used by the rate limiters. From config (PARTYLINE_CLIENT_IP_HEADER);
+	// empty uses the connection IP.
+	ClientIPHeader string
 }
 
 // Server holds injected dependencies and exposes an http.Handler.
@@ -115,7 +119,10 @@ func (s *Server) routes() {
 	s.mux.HandleFunc("GET /healthz", s.handleHealth)
 	s.mux.HandleFunc("POST /api/homes", s.handleCreateHome)
 	s.mux.HandleFunc("POST /api/login", s.handleLogin)
-	s.mux.HandleFunc("POST /api/members", s.handleIdentifyMember)
+	// Identify ("who are you?") is a protected Home operation: the member is
+	// created in the SESSION's home, so a missing cookie is a 401 and no
+	// member is written (task 25.1, PR-4).
+	s.mux.HandleFunc("POST /api/members", s.withAuth(s.handleIdentifyMember))
 	// Session (whoami) + remembered-name update. whoami restores the logged-in
 	// home and typed name on app load; the name update lets a member set/change
 	// the name on their own session without re-authenticating (Req 18.4, 18.10).

@@ -2,6 +2,7 @@ package services
 
 import (
 	"context"
+	"errors"
 	"sort"
 	"sync"
 	"testing"
@@ -38,6 +39,20 @@ func (f *fakeSessionStore) seedMember(m models.Member) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	f.members[m.ID] = m
+}
+
+// ListMembers returns the seeded members of home, so Join can check that a
+// member id belongs to the home it joins.
+func (f *fakeSessionStore) ListMembers(_ context.Context, home models.HomeNumber) ([]models.Member, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	var ms []models.Member
+	for _, m := range f.members {
+		if m.Home == home {
+			ms = append(ms, m)
+		}
+	}
+	return ms, nil
 }
 
 func (f *fakeSessionStore) UpsertSession(_ context.Context, home models.HomeNumber, member models.MemberID, conn string) (models.Session, error) {
@@ -221,6 +236,49 @@ func TestPresenceJoinMarksPresentAndBroadcasts(t *testing.T) {
 	}
 }
 
+// TestPresenceJoinRefusesMemberOfAnotherHome asserts a session for one home
+// cannot mark a member of a different home present (task 25.1, Req 5.1,
+// PR-4): Join fails, no presence row is written, and the member shows up in
+// neither home's "who's home". Unknown member ids are refused the same way.
+func TestPresenceJoinRefusesMemberOfAnotherHome(t *testing.T) {
+	tests := []struct {
+		name   string
+		member models.MemberID
+	}{
+		{name: "member of another home", member: "m-alice"},
+		{name: "unknown member id", member: "m-nobody"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			now := time.Unix(1_700_000_000, 0)
+			fs := newFakeSessionStore(func() time.Time { return now })
+			fs.seedMember(models.Member{ID: "m-alice", Home: 10001, Name: "Alice"})
+			svc := newPresenceService(fs, withClock(func() time.Time { return now }), WithPresenceTimeout(30*time.Second))
+			ctx := context.Background()
+
+			err := svc.Join(ctx, 10002, tt.member, "conn-x")
+			if err == nil {
+				t.Fatal("Join with a member outside the home succeeded, want an error")
+			}
+			if !errors.Is(err, ErrMemberNotInHome) {
+				t.Fatalf("Join err = %v, want ErrMemberNotInHome", err)
+			}
+			if n := len(fs.byConn); n != 0 {
+				t.Fatalf("presence rows = %d, want 0", n)
+			}
+			for _, home := range []models.HomeNumber{10001, 10002} {
+				present, err := svc.WhosHome(ctx, home)
+				if err != nil {
+					t.Fatalf("WhosHome(%d): %v", home, err)
+				}
+				if len(present) != 0 {
+					t.Fatalf("home %d present = %v, want none", home, memberNames(present))
+				}
+			}
+		})
+	}
+}
+
 // TestPresenceHeartbeatKeepsMemberPresent asserts a heartbeat refreshes the
 // session so a member stays present past what would otherwise be the timeout,
 // and that a heartbeat for an unknown connection is reported as not-found
@@ -355,6 +413,12 @@ func TestPresenceReapInvokesHangupHookPerSession(t *testing.T) {
 		mu.Lock()
 		defer mu.Unlock()
 		got[hangup{home, member}]++
+	}
+	for _, m := range []models.Member{
+		{ID: "m-a1", Home: 10001}, {ID: "m-a2", Home: 10001},
+		{ID: "m-b1", Home: 10002}, {ID: "m-fresh", Home: 10002},
+	} {
+		fs.seedMember(m)
 	}
 	svc := newPresenceService(fs, withClock(clock), WithPresenceTimeout(30*time.Second))
 	svc.SetHangupHook(hook)

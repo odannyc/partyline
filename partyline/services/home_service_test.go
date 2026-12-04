@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
@@ -172,7 +173,7 @@ func TestCreateHome(t *testing.T) {
 			fs.failNow = tt.fail
 			svc := NewHomeService(fs, fakeMemberStore{}, noopPhonebookStore{})
 
-			got, err := svc.CreateHome(context.Background(), "", "")
+			got, err := svc.CreateHome(context.Background(), "", "", "")
 			if tt.wantErr != nil {
 				if !errors.Is(err, tt.wantErr) {
 					t.Fatalf("CreateHome err = %v, want %v", err, tt.wantErr)
@@ -212,7 +213,7 @@ func TestCreateHomeAllocatesInRange(t *testing.T) {
 
 	const n = 50
 	for i := 0; i < n; i++ {
-		got, err := svc.CreateHome(ctx, "", "")
+		got, err := svc.CreateHome(ctx, "", "", strconv.Itoa(i)) // one IP per create keeps the create-home limiter out of the way
 		if err != nil {
 			t.Fatalf("create %d: %v", i, err)
 		}
@@ -233,7 +234,7 @@ func TestCreateHomeAllocatesUnique(t *testing.T) {
 	const n = 50
 	seen := map[models.HomeNumber]bool{}
 	for i := 0; i < n; i++ {
-		got, err := svc.CreateHome(ctx, "", "")
+		got, err := svc.CreateHome(ctx, "", "", strconv.Itoa(i)) // one IP per create keeps the create-home limiter out of the way
 		if err != nil {
 			t.Fatalf("create %d: %v", i, err)
 		}
@@ -258,9 +259,10 @@ func TestCreateHomeConcurrentAllocation(t *testing.T) {
 
 	for i := 0; i < n; i++ {
 		wg.Add(1)
+		ip := strconv.Itoa(i)
 		go func() {
 			defer wg.Done()
-			got, err := svc.CreateHome(ctx, "", "")
+			got, err := svc.CreateHome(ctx, "", "", ip) // one IP per create keeps the create-home limiter out of the way
 			if err != nil {
 				t.Errorf("concurrent create: %v", err)
 				return
@@ -307,7 +309,7 @@ func TestCreateHomeRetriesOnCollision(t *testing.T) {
 	collider := &collideOnceStore{inner: fs}
 	svc := NewHomeService(collider, fakeMemberStore{}, noopPhonebookStore{})
 
-	got, err := svc.CreateHome(ctx, "", "")
+	got, err := svc.CreateHome(ctx, "", "", "")
 	if err != nil {
 		t.Fatalf("CreateHome with one forced collision: %v", err)
 	}
@@ -363,7 +365,7 @@ func (c *collideOnceStore) RekeyHome(ctx context.Context, number models.HomeNumb
 func TestCreateHomeExhaustsRetries(t *testing.T) {
 	svc := NewHomeService(alwaysTakenHomeStore{}, fakeMemberStore{}, noopPhonebookStore{})
 
-	_, err := svc.CreateHome(context.Background(), "", "")
+	_, err := svc.CreateHome(context.Background(), "", "", "")
 	if !errors.Is(err, ErrHomeNumberUnavailable) {
 		t.Fatalf("CreateHome err = %v, want ErrHomeNumberUnavailable", err)
 	}
@@ -589,7 +591,7 @@ func TestCreateHomePersistsOnlyHash(t *testing.T) {
 	fs := newFakeHomeStore()
 	svc := NewHomeService(fs, fakeMemberStore{}, noopPhonebookStore{})
 
-	created, err := svc.CreateHome(context.Background(), "", "")
+	created, err := svc.CreateHome(context.Background(), "", "", "")
 	if err != nil {
 		t.Fatalf("CreateHome: %v", err)
 	}
@@ -652,7 +654,7 @@ func TestCreateHomeNameAndKey(t *testing.T) {
 			fs := newFakeHomeStore()
 			svc := NewHomeService(fs, fakeMemberStore{}, noopPhonebookStore{})
 
-			got, err := svc.CreateHome(context.Background(), tt.homeName, tt.key)
+			got, err := svc.CreateHome(context.Background(), tt.homeName, tt.key, "")
 			if tt.wantErr != nil {
 				if !errors.Is(err, tt.wantErr) {
 					t.Fatalf("CreateHome err = %v, want %v", err, tt.wantErr)
@@ -698,7 +700,7 @@ func TestHomeNameAndLoginCarryName(t *testing.T) {
 	svc := NewHomeService(fs, fakeMemberStore{}, noopPhonebookStore{})
 	ctx := context.Background()
 
-	created, err := svc.CreateHome(ctx, "The Addams", "13A4B82F")
+	created, err := svc.CreateHome(ctx, "The Addams", "13A4B82F", "")
 	if err != nil {
 		t.Fatalf("CreateHome: %v", err)
 	}
@@ -720,5 +722,46 @@ func TestHomeNameAndLoginCarryName(t *testing.T) {
 	}
 	if _, err := svc.HomeName(ctx, unknown); !errors.Is(err, ErrNumberNotInService) {
 		t.Fatalf("HomeName(unknown) err = %v, want ErrNumberNotInService", err)
+	}
+}
+
+// TestCreateHomeRateLimit asserts create home has its own per-IP budget (task
+// 25.2, PR-5): once an IP spends it, further creates are ErrThrottled and write
+// nothing, other IPs and the login budget are unaffected, and the budget
+// refreshes after the window. A rejected body costs no budget.
+func TestCreateHomeRateLimit(t *testing.T) {
+	const budget = 2
+	const window = 10 * time.Minute
+	const ip = "203.0.113.9"
+	ctx := context.Background()
+	start := time.Unix(1_700_000_000, 0)
+	now := start
+	clock := func() time.Time { return now }
+
+	fs := newFakeHomeStore()
+	svc := newHomeServiceWithLimiter(fs, fakeMemberStore{}, noopPhonebookStore{}, newLoginRateLimiter(1000, time.Minute, clock))
+	svc.createLimiter = newLoginRateLimiter(budget, window, clock)
+
+	if _, err := svc.CreateHome(ctx, "", "BAD", ip); !errors.Is(err, ErrInvalidHouseKey) {
+		t.Fatalf("invalid key err = %v, want ErrInvalidHouseKey", err)
+	}
+	for i := 0; i < budget; i++ {
+		if _, err := svc.CreateHome(ctx, "", "", ip); err != nil {
+			t.Fatalf("create %d: %v", i+1, err)
+		}
+	}
+	if _, err := svc.CreateHome(ctx, "", "", ip); !errors.Is(err, ErrThrottled) {
+		t.Fatalf("over-budget err = %v, want ErrThrottled", err)
+	}
+	if got := len(fs.homes); got != budget {
+		t.Fatalf("homes stored = %d, want %d (throttled create writes nothing)", got, budget)
+	}
+	if _, err := svc.CreateHome(ctx, "", "", "203.0.113.10"); err != nil {
+		t.Fatalf("other IP create: %v", err)
+	}
+
+	now = start.Add(window)
+	if _, err := svc.CreateHome(ctx, "", "", ip); err != nil {
+		t.Fatalf("post-window create: %v", err)
 	}
 }

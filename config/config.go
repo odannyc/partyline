@@ -55,6 +55,7 @@ const (
 	EnvWebDir            = "PARTYLINE_WEB_DIR"
 	EnvPresenceTimeout   = "PARTYLINE_PRESENCE_TIMEOUT"
 	EnvRingTimeout       = "PARTYLINE_RING_TIMEOUT"
+	EnvClientIPHeader    = "PARTYLINE_CLIENT_IP_HEADER"
 )
 
 // defaultHTTPAddr is the listen address when neither PORT nor
@@ -126,6 +127,11 @@ type Config struct {
 	// numeric IP ranges), gated by this flag.
 	WSAllowPrivateLAN bool
 
+	// ClientIPHeader names the one request header trusted to carry the real
+	// client IP for rate limiting (PARTYLINE_CLIENT_IP_HEADER, default empty).
+	// Set it only behind a proxy that overwrites the header, e.g.
+	// True-Client-IP on Render. Empty means the connection IP is used.
+	ClientIPHeader string
 	// WebDir is the directory of built frontend assets the backend serves
 	// (PARTYLINE_WEB_DIR, default empty = do not serve the SPA).
 	WebDir string
@@ -160,6 +166,7 @@ func Load() (Config, error) {
 		CookieSecure:      getEnvBool(EnvCookieSecure, false),
 		WSAllowPrivateLAN: getEnvBool(EnvWSAllowPrivateLAN, false),
 		WebDir:            getEnv(EnvWebDir, ""),
+		ClientIPHeader:    strings.TrimSpace(getEnv(EnvClientIPHeader, "")),
 	}
 
 	if err := cfg.checkRequired(); err != nil {

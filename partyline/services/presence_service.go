@@ -3,6 +3,8 @@ package services
 import (
 	"context"
 	"errors"
+	"fmt"
+	"slices"
 	"time"
 
 	"github.com/odannyc/partyline/partyline/models"
@@ -37,13 +39,21 @@ type PresenceBroadcaster interface {
 // exists (PR-E6). A nil hook is simply skipped.
 type HangupHook func(ctx context.Context, home models.HomeNumber, member models.MemberID)
 
+// PresenceStore is what the presence service persists through: the live
+// session store plus the member lookup Join uses to check that a member id
+// belongs to the home it joins.
+type PresenceStore interface {
+	store.SessionStore
+	ListMembers(ctx context.Context, home models.HomeNumber) ([]models.Member, error)
+}
+
 // presenceService is the default PresenceService implementation. It persists
 // sessions through the store (the design's SESSION table), derives presence
 // from recent heartbeats, broadcasts "who's home" on every change, and runs a
 // periodic reaper that drops timed-out sessions. All reads/writes are scoped to
 // a single home so presence and broadcasts never cross homes.
 type presenceService struct {
-	sessions  store.SessionStore
+	sessions  PresenceStore
 	broadcast PresenceBroadcaster
 	onHangup  HangupHook
 
@@ -92,14 +102,14 @@ func withClock(now func() time.Time) PresenceOption {
 // broadcaster is injected separately (via WithPresenceBroadcaster) because the
 // hub that implements it is constructed alongside the service at the
 // composition root; until it is set, broadcasts are safely skipped.
-func NewPresenceService(sessions store.SessionStore, opts ...PresenceOption) PresenceService {
+func NewPresenceService(sessions PresenceStore, opts ...PresenceOption) PresenceService {
 	return newPresenceService(sessions, opts...)
 }
 
 // newPresenceService is the concrete constructor returning the unexported type,
 // so tests can reach helpers like Reap and SetBroadcaster without a type
 // assertion.
-func newPresenceService(sessions store.SessionStore, opts ...PresenceOption) *presenceService {
+func newPresenceService(sessions PresenceStore, opts ...PresenceOption) *presenceService {
 	s := &presenceService{
 		sessions:       sessions,
 		timeout:        defaultPresenceTimeout,
@@ -136,7 +146,17 @@ func (s *presenceService) cutoff() time.Time {
 
 // Join marks a member present by upserting their session for the connection and
 // rebroadcasting the home's "who's home" set. onConnect in the design.
+//
+// A member id that is not a member of home (another home's member, or an
+// unknown id) is refused with ErrMemberNotInHome before any session is written.
 func (s *presenceService) Join(ctx context.Context, home models.HomeNumber, member models.MemberID, conn ConnID) error {
+	members, err := s.sessions.ListMembers(ctx, home)
+	if err != nil {
+		return fmt.Errorf("partyline/services: join: list members: %w", err)
+	}
+	if !slices.ContainsFunc(members, func(m models.Member) bool { return m.ID == member }) {
+		return ErrMemberNotInHome
+	}
 	if _, err := s.sessions.UpsertSession(ctx, home, member, string(conn)); err != nil {
 		return err
 	}

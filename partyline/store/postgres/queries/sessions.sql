@@ -47,7 +47,7 @@ RETURNING id, member_id, home_number, conn_id, connected_at, last_heartbeat_at;
 -- presence equals a live session, scoped strictly to the one home.
 SELECT DISTINCT m.id, m.home_number, m.name, m.last_seen_at
 FROM sessions s
-JOIN members m ON m.id = s.member_id
+JOIN members m ON m.id = s.member_id AND m.home_number = s.home_number
 WHERE s.home_number = $1
   AND s.last_heartbeat_at >= $2
 ORDER BY m.name;

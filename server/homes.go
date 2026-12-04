@@ -4,7 +4,9 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
+	"net"
 	"net/http"
+	"strings"
 
 	"github.com/odannyc/partyline/partyline/models"
 	"github.com/odannyc/partyline/partyline/services"
@@ -58,7 +60,8 @@ const (
 //
 // The body is optional (see createHomeRequest): an empty body creates an
 // unnamed home with a generated key; a body with a name and/or key is
-// validated (400 on a bad name or key) before anything is created.
+// validated (400 on a bad name or key) before anything is created. A client IP
+// that has spent its create-home budget gets 429, like login.
 func (s *Server) handleCreateHome(w http.ResponseWriter, r *http.Request) {
 	var req createHomeRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil && !errors.Is(err, io.EOF) {
@@ -80,9 +83,11 @@ func (s *Server) handleCreateHome(w http.ResponseWriter, r *http.Request) {
 		}
 		key = *req.Key
 	}
-	created, err := s.deps.Home.CreateHome(r.Context(), name, models.HouseKey(key))
+	created, err := s.deps.Home.CreateHome(r.Context(), name, models.HouseKey(key), clientIP(r, s.deps.ClientIPHeader))
 	if err != nil {
 		switch {
+		case errors.Is(err, services.ErrThrottled):
+			writeError(w, http.StatusTooManyRequests, "too many attempts, slow down")
 		case errors.Is(err, services.ErrInvalidHomeName):
 			writeError(w, http.StatusBadRequest, msgInvalidHomeName)
 		case errors.Is(err, services.ErrInvalidHouseKey):
@@ -143,7 +148,7 @@ func (s *Server) handleLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	session, err := s.deps.Home.Login(r.Context(), models.HomeNumber(req.HomeNumber), models.HouseKey(req.Key), clientIP(r))
+	session, err := s.deps.Home.Login(r.Context(), models.HomeNumber(req.HomeNumber), models.HouseKey(req.Key), clientIP(r, s.deps.ClientIPHeader))
 	if err != nil {
 		switch {
 		case errors.Is(err, services.ErrThrottled):
@@ -173,7 +178,9 @@ func (s *Server) handleLogin(w http.ResponseWriter, r *http.Request) {
 }
 
 // identifyMemberRequest is the wire shape of a "who are you?" identity step:
-// a home number and the freeform name the member entered after login.
+// the freeform name the member entered after login. HomeNumber is optional;
+// the member is always created in the session's home, and a non-zero home that
+// differs from it is refused.
 type identifyMemberRequest struct {
 	HomeNumber int    `json:"homeNumber"`
 	Name       string `json:"name"`
@@ -192,14 +199,29 @@ type identifyMemberResponse struct {
 // (PR-7): an empty name and a too-long name both map to 400 so the frontend
 // re-prompts, each with a message matching the specific failure (members have
 // no password, so the name is the sole identity input).
+//
+// It runs behind withAuth and identifies the member in the session's home. A
+// body homeNumber that is non-zero and differs is a 403, like requireHomeMatch,
+// and the check never touches the store, so it does not reveal whether that
+// home exists (PR-4).
 func (s *Server) handleIdentifyMember(w http.ResponseWriter, r *http.Request) {
+	session, ok := authedSession(r.Context())
+	if !ok {
+		// Defensive: only mounted behind withAuth. Fail closed.
+		writeError(w, http.StatusUnauthorized, "not logged in")
+		return
+	}
 	var req identifyMemberRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		writeError(w, http.StatusBadRequest, "invalid request body")
 		return
 	}
+	if req.HomeNumber != 0 && models.HomeNumber(req.HomeNumber) != session.Home {
+		writeError(w, http.StatusForbidden, "that is not your home")
+		return
+	}
 
-	member, err := s.deps.Home.IdentifyMember(r.Context(), models.HomeNumber(req.HomeNumber), req.Name)
+	member, err := s.deps.Home.IdentifyMember(r.Context(), session.Home, req.Name)
 	if err != nil {
 		switch {
 		case errors.Is(err, services.ErrEmptyName):
@@ -218,12 +240,22 @@ func (s *Server) handleIdentifyMember(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-// clientIP extracts a best-effort client identifier for the rate-limit scope.
-// It prefers the X-Forwarded-For header (first hop) and falls back to the
-// connection's RemoteAddr.
-func clientIP(r *http.Request) string {
-	if fwd := r.Header.Get("X-Forwarded-For"); fwd != "" {
-		return fwd
+// clientIP returns the client IP that keys the rate limiters. Only header,
+// the one configured trusted header, is read (never X-Forwarded-For by
+// default, since clients can set it): its first comma-separated entry that
+// parses as an IP wins. Otherwise it is the connection IP without the port, so
+// opening a new TCP connection does not buy a fresh budget.
+func clientIP(r *http.Request, header string) string {
+	if header != "" {
+		for _, part := range strings.Split(r.Header.Get(header), ",") {
+			if ip := net.ParseIP(strings.TrimSpace(part)); ip != nil {
+				return ip.String()
+			}
+		}
 	}
-	return r.RemoteAddr
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err != nil {
+		return r.RemoteAddr
+	}
+	return host
 }

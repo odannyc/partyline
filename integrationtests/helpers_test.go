@@ -159,7 +159,9 @@ type client struct {
 	home int
 	// xff is the X-Forwarded-For value this client presents on every request.
 	// The login rate limiter is keyed PER CLIENT IP (PR-5 / 15.4) and the
-	// backend derives that IP from X-Forwarded-For's first hop, so giving each
+	// stack under test trusts X-Forwarded-For for that IP
+	// (PARTYLINE_CLIENT_IP_HEADER=X-Forwarded-For, see docs/development.md),
+	// so giving each
 	// logical client a UNIQUE synthetic IP mirrors real browsers behind a proxy
 	// (distinct source IPs) and keeps one journey's login attempts from draining
 	// another journey's per-IP budget. The rate-limiting journey deliberately
@@ -247,8 +249,8 @@ func (c *client) do(method, path string, body io.Reader, contentType string) (in
 		req.Header.Set("Content-Type", contentType)
 	}
 	// Present this client's synthetic source IP so the per-IP login rate
-	// limiter (PR-5) buckets each logical client separately; the backend reads
-	// the first X-Forwarded-For hop as the client IP.
+	// limiter (PR-5) buckets each logical client separately; the stack under
+	// test is started with PARTYLINE_CLIENT_IP_HEADER=X-Forwarded-For.
 	if c.xff != "" {
 		req.Header.Set("X-Forwarded-For", c.xff)
 	}
@@ -299,7 +301,7 @@ func (c *client) login(home createHomeResult, memberName string) {
 	}
 	// Establish the member identity to obtain the canonical member id the
 	// WebSocket upgrade needs.
-	member := identify(c.t, home.HomeNumber, memberName)
+	member := c.identify(memberName)
 	c.memberID = member.ID
 }
 
@@ -359,19 +361,18 @@ func loginHome(t *testing.T, home createHomeResult, memberName string) *client {
 }
 
 // identify establishes a member identity (the "who are you?" step) through the
-// public API and returns it. It is unauthenticated (identity is non-secret) and
-// used to assert the endpoint's shape; the WebSocket member identity comes from
-// the session's remembered name set at login, not from this call.
-func identify(t *testing.T, home int, name string) identifyResult {
-	t.Helper()
-	c := newClient(t)
+// public API and returns it. POST /api/members is protected (task 25.1), so it
+// goes out on this logged-in client's session cookie and the member is created
+// in the session's home; the returned id is what the WebSocket upgrade sends.
+func (c *client) identify(name string) identifyResult {
+	c.t.Helper()
 	var res identifyResult
 	c.doJSON(http.MethodPost, "/api/members", map[string]any{
-		"homeNumber": home,
+		"homeNumber": c.home,
 		"name":       name,
 	}, http.StatusOK, &res)
 	if res.ID == "" {
-		t.Fatalf("identify(%d, %q) returned empty member id", home, name)
+		c.t.Fatalf("identify(%d, %q) returned empty member id", c.home, name)
 	}
 	return res
 }

@@ -14,7 +14,10 @@ type homeService struct {
 	homes     store.HomeStore
 	members   store.MemberStore
 	phonebook store.PhonebookStore
-	limiter   *loginRateLimiter
+	// limiter is the per-IP budget shared by Login and RekeyHome.
+	limiter *loginRateLimiter
+	// createLimiter is the separate per-IP budget for CreateHome.
+	createLimiter *loginRateLimiter
 }
 
 // NewHomeService constructs a HomeService over the given stores, using the
@@ -30,7 +33,13 @@ func NewHomeService(homes store.HomeStore, members store.MemberStore, phonebook 
 // controllable clock and tuned budget/window to exercise throttling and the
 // post-window reset without sleeping.
 func newHomeServiceWithLimiter(homes store.HomeStore, members store.MemberStore, phonebook store.PhonebookStore, limiter *loginRateLimiter) *homeService {
-	return &homeService{homes: homes, members: members, phonebook: phonebook, limiter: limiter}
+	return &homeService{
+		homes:         homes,
+		members:       members,
+		phonebook:     phonebook,
+		limiter:       limiter,
+		createLimiter: newLoginRateLimiter(defaultCreateHomeBudget, defaultCreateHomeWindow, nil),
+	}
 }
 
 // CreateHome registers a new home (PR-G7). The name is trimmed; an empty name
@@ -39,7 +48,11 @@ func newHomeServiceWithLimiter(homes store.HomeStore, members store.MemberStore,
 // member-chosen key must normalize to 8 hex characters; an empty key falls
 // back to a generated one. Both are validated BEFORE any hashing or
 // persistence, so a rejected request writes nothing.
-func (s *homeService) CreateHome(ctx context.Context, name string, chosenKey models.HouseKey) (CreatedHome, error) {
+//
+// A valid request is then charged against the client IP's create-home budget
+// (ErrThrottled once spent), before any bcrypt work, so a script cannot loop
+// home creation. A rejected body costs no budget.
+func (s *homeService) CreateHome(ctx context.Context, name string, chosenKey models.HouseKey, ip string) (CreatedHome, error) {
 	name = models.NormalizeHomeName(name)
 	if name != "" && !models.ValidHomeName(name) {
 		return CreatedHome{}, ErrInvalidHomeName
@@ -48,6 +61,10 @@ func (s *homeService) CreateHome(ctx context.Context, name string, chosenKey mod
 	if err != nil {
 		return CreatedHome{}, err
 	}
+	if s.createLimiter.exceeded(ip) {
+		return CreatedHome{}, ErrThrottled
+	}
+	s.createLimiter.record(ip)
 	// Persist ONLY the key's hash and return the plaintext exactly once. The
 	// plaintext is never stored or logged: it lives only in the returned
 	// CreatedHome, which the caller surfaces to the creator with "write this

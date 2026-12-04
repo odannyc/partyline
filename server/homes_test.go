@@ -141,6 +141,7 @@ func TestCreateHomeBody(t *testing.T) {
 		{name: "service name rejection is 400", body: `{"name":"x"}`, createErr: services.ErrInvalidHomeName, wantStatus: http.StatusBadRequest, wantCalled: true, wantName: "x", wantError: msgInvalidHomeName},
 		{name: "service key rejection is 400", body: `{"key":"ZZZZZZZZ"}`, createErr: services.ErrInvalidHouseKey, wantStatus: http.StatusBadRequest, wantCalled: true, wantKey: "ZZZZZZZZ", wantError: msgInvalidHouseKey},
 		{name: "malformed body is 400", body: `{"name":`, wantStatus: http.StatusBadRequest, wantError: "invalid request body"},
+		{name: "throttled create is 429", body: "", createErr: services.ErrThrottled, wantStatus: http.StatusTooManyRequests, wantCalled: true, wantError: "too many attempts, slow down"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -164,6 +165,11 @@ func TestCreateHomeBody(t *testing.T) {
 			if tt.wantCalled && (h.createName != tt.wantName || h.createKey != tt.wantKey) {
 				t.Fatalf("CreateHome(name=%q, key=%q), want (%q, %q)", h.createName, h.createKey, tt.wantName, tt.wantKey)
 			}
+			// httptest.NewRequest uses RemoteAddr 192.0.2.1:1234; the
+			// limiter key is the host without the port.
+			if tt.wantCalled && h.createIP != "192.0.2.1" {
+				t.Fatalf("CreateHome ip = %q, want %q", h.createIP, "192.0.2.1")
+			}
 			if tt.wantError != "" && !strings.Contains(rec.Body.String(), tt.wantError) {
 				t.Fatalf("body %q does not contain %q", rec.Body.String(), tt.wantError)
 			}
@@ -175,6 +181,72 @@ func TestCreateHomeBody(t *testing.T) {
 				if body.HomeNumber != 12345 || body.Key != "13A4B82F" || body.HomeName != tt.wantName {
 					t.Fatalf("response = %+v, want number 12345, key 13A4B82F, name %q", body, tt.wantName)
 				}
+			}
+		})
+	}
+}
+
+// TestIdentifyMemberRequiresSession asserts POST /api/members is a protected
+// operation (task 25.1, Req 4.1, 18.5, PR-4): no cookie is 401, a body home
+// different from the session home is 403, and neither writes a member. A
+// matching or omitted body home identifies the member in the SESSION home.
+// The rejection depends only on the cookie and the session home, never on
+// whether the body's home exists, so the response leaks no existence signal.
+func TestIdentifyMemberRequiresSession(t *testing.T) {
+	const sessionHome = models.HomeNumber(10001)
+
+	tests := []struct {
+		name       string
+		cookie     string
+		body       string
+		wantStatus int
+		wantCalls  int
+	}{
+		{name: "no cookie, existing-looking home is 401", body: `{"homeNumber":10000,"name":"x"}`, wantStatus: http.StatusUnauthorized},
+		{name: "no cookie, unknown home is 401", body: `{"homeNumber":99998,"name":"x"}`, wantStatus: http.StatusUnauthorized},
+		{name: "invalid cookie is 401", cookie: "bogus", body: `{"homeNumber":10001,"name":"x"}`, wantStatus: http.StatusUnauthorized},
+		{name: "other home in body is 403", cookie: "tok", body: `{"homeNumber":10000,"name":"x"}`, wantStatus: http.StatusForbidden},
+		{name: "unknown home in body is 403", cookie: "tok", body: `{"homeNumber":99998,"name":"x"}`, wantStatus: http.StatusForbidden},
+		{name: "same home in body is 200", cookie: "tok", body: `{"homeNumber":10001,"name":"Ann"}`, wantStatus: http.StatusOK, wantCalls: 1},
+		{name: "omitted home uses session home", cookie: "tok", body: `{"name":"Ann"}`, wantStatus: http.StatusOK, wantCalls: 1},
+	}
+
+	bodies := map[int]string{}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			h := &stubHome{}
+			srv := newTestServer(&stubAuth{token: "tok", home: sessionHome}, h)
+
+			req := httptest.NewRequest(http.MethodPost, "/api/members", strings.NewReader(tt.body))
+			if tt.cookie != "" {
+				req.Header.Set("Cookie", cookieHeader(tt.cookie))
+			}
+			rec := httptest.NewRecorder()
+			srv.Handler().ServeHTTP(rec, req)
+
+			if rec.Code != tt.wantStatus {
+				t.Fatalf("status = %d, want %d (body %q)", rec.Code, tt.wantStatus, rec.Body.String())
+			}
+			if h.identifyCalls != tt.wantCalls {
+				t.Fatalf("IdentifyMember calls = %d, want %d", h.identifyCalls, tt.wantCalls)
+			}
+			if tt.wantStatus != http.StatusOK {
+				// Same status must mean the same body, whatever home was sent.
+				if prev, ok := bodies[rec.Code]; ok && prev != rec.Body.String() {
+					t.Fatalf("body %q differs from earlier %d body %q (existence leak)", rec.Body.String(), rec.Code, prev)
+				}
+				bodies[rec.Code] = rec.Body.String()
+				return
+			}
+			if h.identifyHome != sessionHome {
+				t.Fatalf("identified in home %d, want session home %d", h.identifyHome, sessionHome)
+			}
+			var got identifyMemberResponse
+			if err := json.Unmarshal(rec.Body.Bytes(), &got); err != nil {
+				t.Fatalf("decode: %v", err)
+			}
+			if got.HomeNumber != int(sessionHome) || got.Name != "Ann" {
+				t.Fatalf("response = %+v, want home %d name Ann", got, sessionHome)
 			}
 		})
 	}

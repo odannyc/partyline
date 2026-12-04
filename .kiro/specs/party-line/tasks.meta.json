@@ -1387,6 +1387,37 @@
         "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
         "timestamp": 1796392260436
       }
+    ],
+    "25.1 Member identity requires a session for the same home": [
+      {
+        "executionId": "b4f1599c-a390-4b71-815b-d5804fb0c5d5",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1796393435419
+      },
+      {
+        "executionId": "b4f1599c-a390-4b71-815b-d5804fb0c5d5",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1796393747264
+      }
+    ],
+    "25.2 Rate limit keyed by the real client IP": [
+      {
+        "executionId": "b4f1599c-a390-4b71-815b-d5804fb0c5d5",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1796393747753
+      },
+      {
+        "executionId": "b4f1599c-a390-4b71-815b-d5804fb0c5d5",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1796394110693
+      }
+    ],
+    "25. Audit fixes before the public deploy": [
+      {
+        "executionId": "b4f1599c-a390-4b71-815b-d5804fb0c5d5",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1796394110746
+      }
     ]
   }
 }

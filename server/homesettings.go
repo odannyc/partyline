@@ -78,7 +78,7 @@ func (s *Server) handleRekeyHome(w http.ResponseWriter, r *http.Request) {
 	}
 	token := sessionTokenFromRequest(r)
 	err := s.deps.Home.RekeyHome(r.Context(), home,
-		models.HouseKey(req.CurrentKey), models.HouseKey(req.NewKey), token, clientIP(r))
+		models.HouseKey(req.CurrentKey), models.HouseKey(req.NewKey), token, clientIP(r, s.deps.ClientIPHeader))
 	if err != nil {
 		switch {
 		case errors.Is(err, services.ErrInvalidHouseKey):

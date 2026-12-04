@@ -166,6 +166,7 @@ func run() error {
 		CookieSecure:      cfg.CookieSecure,
 		LiveKitPublicURL:  cfg.LiveKitPublicURL,
 		WebDir:            cfg.WebDir,
+		ClientIPHeader:    cfg.ClientIPHeader,
 	})
 
 	httpServer := &http.Server{
@@ -180,7 +181,7 @@ func run() error {
 // newPresenceService builds the presence service with its configured timeout
 // (PARTYLINE_PRESENCE_TIMEOUT): how long after its last heartbeat a session
 // still counts as present.
-func newPresenceService(sessions store.SessionStore, cfg config.Config) services.PresenceService {
+func newPresenceService(sessions services.PresenceStore, cfg config.Config) services.PresenceService {
 	return services.NewPresenceService(sessions, services.WithPresenceTimeout(cfg.PresenceTimeout))
 }
 

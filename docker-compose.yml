@@ -82,6 +82,11 @@ services:
       # the backend falls back to its own built-in default (empty value is
       # treated as unset by the config loader).
       PARTYLINE_RING_TIMEOUT: "${PARTYLINE_RING_TIMEOUT:-}"
+      # Header trusted for the rate-limit client IP. Unset by default: there is
+      # no proxy locally, so the connection IP is used. The integration suite
+      # forwards PARTYLINE_CLIENT_IP_HEADER=X-Forwarded-For from the host so
+      # each test client gets its own login budget (docs/development.md).
+      PARTYLINE_CLIENT_IP_HEADER: "${PARTYLINE_CLIENT_IP_HEADER:-}"
       # WebSocket origin gate (CSRF protection on the upgrade). The code has no
       # default allowlist, so the local browser origins are listed here
       # (comma-separated host[:port]). PARTYLINE_WS_ALLOW_PRIVATE_LAN also

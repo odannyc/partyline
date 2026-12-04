@@ -533,3 +533,17 @@ These are explicitly out of MVP acceptance scope and recorded as future directio
     - Call service state machine with rapid: random sequences of dial, pickup, hangup, and disconnect across a few homes and members keep at most one active call per home line, and a present member picking up an Active line joins it instead of getting Busy (Properties 1 and 2)
     - Auth sessions: random issue, resolve, and revoke sequences; a revoked token never resolves, revoking one session leaves the others resolvable, and a resolved session returns the home that logged in (Property 8)
     - _Requirements: 1.1, 2.2, 10.1, 11.1, 11.5, 18.6, 18.9, PR-2, PR-3, PR-7, PR-G7_
+
+- [x] 25. Audit fixes before the public deploy
+  - Two security fixes from the codebase audit; tests first, no unrelated changes
+  - [x] 25.1 Member identity requires a session for the same home
+    - POST /api/members goes behind withAuth and uses the session home; a different home in the body is 403; without a cookie it is 401 and no member is written
+    - The presence query only lists members of the session home, and a WebSocket member id from another home is refused
+    - Test the 401 and 403 cases, that no home-existence signal leaks, and the cross-home member case
+    - _Requirements: 4.1, 5.1, 18.5, PR-4_
+  - [x] 25.2 Rate limit keyed by the real client IP
+    - Client IP comes from a header named by PARTYLINE_CLIENT_IP_HEADER (Render sets True-Client-IP), using the first valid IP in it; otherwise the connection IP without the port
+    - The limiter drops elapsed windows so memory stays bounded; create home is also limited, with its own budget
+    - Render Blueprint, compose, and the environment variable docs set or describe the new variable; the integration suite keeps passing
+    - Test spoofed headers, port changes, pruning, and create-home throttling
+    - _Requirements: PR-5, PR-F3_
