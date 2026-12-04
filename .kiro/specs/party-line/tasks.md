@@ -547,3 +547,10 @@ These are explicitly out of MVP acceptance scope and recorded as future directio
     - Render Blueprint, compose, and the environment variable docs set or describe the new variable; the integration suite keeps passing
     - Test spoofed headers, port changes, pruning, and create-home throttling
     - _Requirements: PR-5, PR-F3_
+
+- [x] 26. Stale on-the-line roster after hangup (production QA)
+  - When the last member on one side hangs up a connected call, that home keeps showing itself on Who's On The Line until a refresh
+  - [x] 26.1 Rebroadcast the hanging-up home's roster on teardown
+    - Write a failing test first: a connected call, the caller hangs up, and the caller home must receive an empty ON_THE_LINE; same for the answerer side
+    - In endConnectedCall, clear the hanging-up home's participant set and broadcast its roster, as is already done for the peer; the liveness sweep shares the path
+    - _Requirements: 10.5, 10.6, PR-D3_

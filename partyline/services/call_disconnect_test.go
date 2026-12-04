@@ -82,6 +82,55 @@ func TestMemberDisconnectedActiveTwoPartyEndsCall(t *testing.T) {
 	}
 }
 
+// TestHangupConnectedCallClearsBothRosters covers Req 10.5, 10.6 and PR-D3: when
+// either end of a connected 2-party call hangs up, BOTH homes are pushed an
+// empty ON_THE_LINE. Before the fix only the peer's roster was rebroadcast, so
+// the hanging-up home kept showing its member until a refresh.
+func TestHangupConnectedCallClearsBothRosters(t *testing.T) {
+	const caller = models.HomeNumber(10001)
+	const callee = models.HomeNumber(10002)
+	const callerMember = models.MemberID("m-caller")
+	const answerer = models.MemberID("m-callee")
+
+	tests := []struct {
+		name       string
+		hangHome   models.HomeNumber
+		hangMember models.MemberID
+		peerHome   models.HomeNumber
+	}{
+		{name: "caller hangs up", hangHome: caller, hangMember: callerMember, peerHome: callee},
+		{name: "answerer hangs up", hangHome: callee, hangMember: answerer, peerHome: caller},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			rig := newCallTestRig(t, map[models.HomeNumber][]models.Member{
+				caller: {{ID: callerMember, Home: caller, Name: "Ann"}},
+				callee: {{ID: answerer, Home: callee, Name: "Al"}},
+			})
+			rig.seedHomeNumber(t, caller)
+			rig.seedHomeNumber(t, callee)
+			ctx := context.Background()
+
+			if _, err := rig.svc.Dial(ctx, caller, callerMember, callee); err != nil {
+				t.Fatalf("Dial: %v", err)
+			}
+			if _, err := rig.svc.Pickup(ctx, callee, answerer); err != nil {
+				t.Fatalf("Pickup: %v", err)
+			}
+			if _, err := rig.svc.Hangup(ctx, tc.hangHome, tc.hangMember); err != nil {
+				t.Fatalf("Hangup: %v", err)
+			}
+
+			for _, h := range []models.HomeNumber{tc.hangHome, tc.peerHome} {
+				if roster, ok := rig.bcast.lastOnTheLine(h); !ok || len(roster) != 0 {
+					t.Fatalf("last ON_THE_LINE(%d) = %v (ok=%v), want empty", h, roster, ok)
+				}
+			}
+		})
+	}
+}
+
 // TestMemberDisconnectedPartyLineDropsOnlyThatMember covers a disconnect on a
 // party line where another member of the same home remains: only the dropping
 // member leaves, the call stays Active on both ends, and the room stays open.

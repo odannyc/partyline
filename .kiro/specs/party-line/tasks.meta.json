@@ -1418,6 +1418,25 @@
         "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
         "timestamp": 1796394110746
       }
+    ],
+    "26.1 Rebroadcast the hanging-up home's roster on teardown": [
+      {
+        "executionId": "3657bbfe-244f-42c6-a5d9-b8625bd2402c",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1796395727177
+      },
+      {
+        "executionId": "3657bbfe-244f-42c6-a5d9-b8625bd2402c",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1796395863357
+      }
+    ],
+    "26. Stale on-the-line roster after hangup (production QA)": [
+      {
+        "executionId": "3657bbfe-244f-42c6-a5d9-b8625bd2402c",
+        "chatSessionId": "sess_5ce999c4-7d96-4484-8a3d-9ebd3c50ea0a",
+        "timestamp": 1796395863388
+      }
     ]
   }
 }

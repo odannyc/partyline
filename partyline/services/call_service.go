@@ -846,27 +846,38 @@ func (s *callService) Hangup(ctx context.Context, home models.HomeNumber, member
 // an Active call, shared by Hangup and the liveness sweep (PR-E7). The caller
 // has already closed the room. It forgets the room owner, returns line and its
 // peer (line.PeerHome, when set) to Idle, and clears and rebroadcasts the
-// peer's participant set.
+// participant sets of both ends.
 func (s *callService) endConnectedCall(ctx context.Context, line models.Line) error {
 	s.forgetRoomOwner(line.RoomName)
 	peer := line.PeerHome
 	if _, err := s.transition(ctx, line, models.StateIdle, nil, ""); err != nil {
 		return err
 	}
+	if peer != nil {
+		if err := s.returnPeerToIdle(ctx, *peer); err != nil {
+			return err
+		}
+	}
+	// The call is over for both ends, so clear both participant sets and push
+	// both (now empty) rosters (Req 10.5, 10.6, PR-D3). Without the push to
+	// line.Home the hanging-up home's panel keeps showing its member until a
+	// refresh. Without clearing the peer's set its members stay tracked as "on
+	// the line": a later disconnect of that member (PR-E6) would try to hang up
+	// an Idle line, and a later call from that home would never see its set
+	// empty on hangup. Both lines are Idle with no peer by now, so each
+	// broadcastOnTheLine reaches only its own home.
+	s.mu.Lock()
+	delete(s.onTheLine, line.Home)
+	if peer != nil {
+		delete(s.onTheLine, *peer)
+	}
+	s.mu.Unlock()
+	if err := s.broadcastOnTheLine(ctx, line.Home); err != nil {
+		return err
+	}
 	if peer == nil {
 		return nil
 	}
-	if err := s.returnPeerToIdle(ctx, *peer); err != nil {
-		return err
-	}
-	// The call is over for the other end too, so clear its participant set and
-	// push its (now empty) roster. Without this the peer's members stay
-	// tracked as "on the line" after teardown: a later disconnect of that
-	// member (PR-E6) would try to hang up an Idle line, and a later call from
-	// that home would never see its set empty on hangup.
-	s.mu.Lock()
-	delete(s.onTheLine, *peer)
-	s.mu.Unlock()
 	return s.broadcastOnTheLine(ctx, *peer)
 }
 

@@ -281,17 +281,17 @@ func (s *callService) endDeadCall(ctx context.Context, line models.Line, handled
 		// Never touch a peer that is no longer on this call.
 		own.PeerHome = nil
 	}
+	// endConnectedCall also clears and rebroadcasts both rosters.
 	if err := s.endConnectedCall(ctx, own); err != nil {
 		return err
 	}
 	s.mu.Lock()
-	delete(s.onTheLine, home)
 	delete(s.dialingMembers, home)
 	if linked {
 		delete(s.dialingMembers, peer.Home)
 	}
 	s.mu.Unlock()
-	return s.broadcastOnTheLine(ctx, home)
+	return nil
 }
 
 // closeDeadCallRoom closes the room of a dead Active call, best-effort. The
